@@ -1,0 +1,49 @@
+{
+  "spans": [
+    {
+      "text": "Rosalind F. Achterberg",
+      "category": "person"
+    },
+    {
+      "text": "Twelve Sycamore Property Trust",
+      "category": "org"
+    },
+    {
+      "text": "Copper Kettle Provisions Inc.",
+      "category": "org"
+    },
+    {
+      "text": "1200-1204 Sycamore Row, Suite 310, Asheville, NC 28801",
+      "category": "address"
+    },
+    {
+      "text": "88 Beaufort Lane, Asheville, NC 28803",
+      "category": "address"
+    },
+    {
+      "text": "$96,000.00",
+      "category": "amount"
+    },
+    {
+      "text": "guaranty@twelvesycamore.example",
+      "category": "email"
+    },
+    {
+      "text": "+1 828 555 0177",
+      "category": "phone"
+    },
+    {
+      "text": "North Carolina",
+      "category": "jurisdiction"
+    },
+    {
+      "text": "1 August 2025",
+      "category": "date_operative"
+    }
+  ],
+  "negatives": [
+    "Guarantor",
+    "Landlord",
+    "Tenant"
+  ]
+}

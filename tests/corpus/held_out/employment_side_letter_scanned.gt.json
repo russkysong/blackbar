@@ -1,0 +1,60 @@
+{
+  "spans": [
+    {
+      "text": "Adaeze Okonkwo-Bright",
+      "category": "person"
+    },
+    {
+      "text": "Okonkwo-Bright",
+      "category": "person"
+    },
+    {
+      "text": "44 Larkfield Crescent, Apt 9C, Stamford, CT 06902",
+      "category": "address"
+    },
+    {
+      "text": "11 June 2026",
+      "category": "date_operative"
+    },
+    {
+      "text": "28 May 2026",
+      "category": "date_operative"
+    },
+    {
+      "text": "03/14/1991",
+      "category": "date"
+    },
+    {
+      "text": "6 July 2026",
+      "category": "date_operative"
+    },
+    {
+      "text": "Fairhaven Actuarial Partners LLC",
+      "category": "org"
+    },
+    {
+      "text": "$18,500.00",
+      "category": "amount"
+    },
+    {
+      "text": "545-61-8329",
+      "category": "ssn"
+    },
+    {
+      "text": "payroll@fairhavenap.example",
+      "category": "email"
+    },
+    {
+      "text": "(203) 555-0148",
+      "category": "phone"
+    },
+    {
+      "text": "Tomás Herrera-Quinn",
+      "category": "person"
+    }
+  ],
+  "negatives": [
+    "Chief People Officer",
+    "Private and Confidential"
+  ]
+}

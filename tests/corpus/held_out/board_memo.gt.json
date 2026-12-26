@@ -1,0 +1,48 @@
+{
+  "spans": [
+    {
+      "text": "Priyanka Seth-Alvarado",
+      "category": "person"
+    },
+    {
+      "text": "Kwabena Osei",
+      "category": "person"
+    },
+    {
+      "text": "Farrow Delacroix LLP",
+      "category": "org"
+    },
+    {
+      "text": "https://dataroom.farrowdx.example/kestrel",
+      "category": "url"
+    },
+    {
+      "text": "k.osei@farrowdx.example",
+      "category": "email"
+    },
+    {
+      "text": "+1 (415) 555-0121",
+      "category": "phone"
+    },
+    {
+      "text": "198.51.100.27",
+      "category": "ip"
+    },
+    {
+      "text": "$85,000.00",
+      "category": "amount"
+    },
+    {
+      "text": "22 February 2026",
+      "category": "date_operative"
+    },
+    {
+      "text": "18 February 2026",
+      "category": "date"
+    }
+  ],
+  "negatives": [
+    "Audit Committee",
+    "General Counsel"
+  ]
+}

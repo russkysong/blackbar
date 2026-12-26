@@ -1,0 +1,9 @@
+{
+  "expected_redacted_values": ["Acme Corp", "555-1234", "$10000", "123 Main St"],
+  "sensitive_spans": [
+    {"text": "Acme Corp", "category": "org"},
+    {"text": "555-1234", "category": "phone"},
+    {"text": "$10000", "category": "amount"},
+    {"text": "123 Main St", "category": "address"}
+  ]
+}

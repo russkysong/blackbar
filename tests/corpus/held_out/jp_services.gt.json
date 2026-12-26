@@ -1,0 +1,64 @@
+{
+  "spans": [
+    {
+      "text": "Kasumigaseki Digital K.K.",
+      "category": "org"
+    },
+    {
+      "text": "Auroralight Pte. Ltd.",
+      "category": "org"
+    },
+    {
+      "text": "KDK",
+      "category": "org"
+    },
+    {
+      "text": "2-4-9 Marunouchi, Chiyoda-ku, Tokyo 100-0005",
+      "category": "address"
+    },
+    {
+      "text": "20 April 2026",
+      "category": "date_operative"
+    },
+    {
+      "text": "¥3,800,000",
+      "category": "amount"
+    },
+    {
+      "text": "1,200,000 JPY",
+      "category": "amount"
+    },
+    {
+      "text": "Hiroshi Tanaka",
+      "category": "person"
+    },
+    {
+      "text": "Siti Rahmawati",
+      "category": "person"
+    },
+    {
+      "text": "h.tanaka@kdk.example",
+      "category": "email"
+    },
+    {
+      "text": "+81 3 5555 0161",
+      "category": "phone"
+    },
+    {
+      "text": "203.0.113.44",
+      "category": "ip"
+    },
+    {
+      "text": "Japan",
+      "category": "jurisdiction"
+    },
+    {
+      "text": "Tokyo District Court",
+      "category": "jurisdiction"
+    }
+  ],
+  "negatives": [
+    "Master Agreement",
+    "Statement of Work"
+  ]
+}

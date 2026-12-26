@@ -1,0 +1,57 @@
+{
+  "spans": [
+    {
+      "text": "Greenfield Capital Partners LLC",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Beatrice Mwangi",
+      "category": "person",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "b.mwangi@greenfield.example",
+      "category": "email",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "$2,450,000.00",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "negatives": [
+    "DELIVERABLES AND WORK PRODUCT",
+    "Work Product",
+    "Deliverables",
+    "Intellectual Property",
+    "Confidentiality Obligations",
+    "Statement of Work",
+    "Affiliate",
+    "Affiliates",
+    "Remaining Obligations",
+    "NON-COMPETE AND NON-SOLICITATION",
+    "Feature"
+  ]
+}

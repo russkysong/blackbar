@@ -1,0 +1,49 @@
+{
+  "spans": [
+    {
+      "text": "Copperline Foundry Group Ltd",
+      "category": "org"
+    },
+    {
+      "text": "Halcyon Industrial Partners LP",
+      "category": "org"
+    },
+    {
+      "text": "Copperline Holdings (Guernsey) Ltd",
+      "category": "org"
+    },
+    {
+      "text": "Sterling Trust Escrow Services",
+      "category": "org"
+    },
+    {
+      "text": "USD 41,750,000",
+      "category": "amount"
+    },
+    {
+      "text": "$4,175,000",
+      "category": "amount"
+    },
+    {
+      "text": "15 January 2026",
+      "category": "date_operative"
+    },
+    {
+      "text": "30 April 2026",
+      "category": "date_operative"
+    },
+    {
+      "text": "Margaux Deveraux-Ashby",
+      "category": "person"
+    },
+    {
+      "text": "m.deveraux@copperline.example",
+      "category": "email"
+    }
+  ],
+  "negatives": [
+    "Working Capital Adjustment",
+    "Purchase Price",
+    "Article IX"
+  ]
+}

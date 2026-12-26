@@ -1,0 +1,14 @@
+{
+  "spans": [
+    {"text": "인사팀", "category": "org"},
+    {"text": "윤채아", "category": "person"},
+    {"text": "315-72-316311", "category": "bank"},
+    {"text": "2024-06-30", "category": "date_operative"},
+    {"text": "1991년 3월 8일", "category": "date"},
+    {"text": "2024년 6월 20일", "category": "date_operative"},
+    {"text": "chaea.yoon@hr.example", "category": "email"},
+    {"text": "02-3456-7890", "category": "phone"},
+    {"text": "경기도 성남시 분당구 판교역로 235", "category": "address"}
+  ],
+  "negatives": []
+}

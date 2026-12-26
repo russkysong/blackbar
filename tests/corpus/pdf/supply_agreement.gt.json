@@ -1,0 +1,143 @@
+{
+  "spans": [
+    {
+      "text": "Glasswing Avionics Inc.",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 3,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Tidewater Composites LLC",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 3,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Soren Mikkelsen",
+      "category": "person",
+      "occurrences": [
+        {
+          "page": 2,
+          "count": 1
+        },
+        {
+          "page": 3,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "text": "Carlotta Esposito-Marin",
+      "category": "person",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 3,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "text": "$2,340.00",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 3,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "$5,600,000.00",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Purchase Order Series GA-7Q",
+      "category": "id",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 3,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "July 18, 2025",
+      "category": "date_operative",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 3,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "(757) 555-0192",
+      "category": "phone",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "2406 Shipyard Industrial Way, Norfolk, Virginia 23502",
+      "category": "address",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "negatives": [
+    "MASTER SUPPLY AGREEMENT",
+    "Exhibit A",
+    "Time is of the essence",
+    "consequential damages",
+    "forty-five (45) days"
+  ]
+}

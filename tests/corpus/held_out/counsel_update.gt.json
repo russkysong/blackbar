@@ -1,0 +1,52 @@
+{
+  "spans": [
+    {
+      "text": "Delgado-Marsh",
+      "category": "person"
+    },
+    {
+      "text": "Mireille Delgado-Marsh",
+      "category": "person"
+    },
+    {
+      "text": "Cassandra Ellenbogen-Pryce",
+      "category": "person"
+    },
+    {
+      "text": "Quarry Bend Development LLC",
+      "category": "org"
+    },
+    {
+      "text": "5:26-cv-01184",
+      "category": "id"
+    },
+    {
+      "text": "17 August 2026",
+      "category": "date"
+    },
+    {
+      "text": "$1,250,000.00",
+      "category": "amount"
+    },
+    {
+      "text": "$900,000.00",
+      "category": "amount"
+    },
+    {
+      "text": "m.delgado@personalmail.example",
+      "category": "email"
+    },
+    {
+      "text": "+1 (505) 555-0136",
+      "category": "phone"
+    },
+    {
+      "text": "https://portal.harborins.example/claims/QB-2211",
+      "category": "url"
+    }
+  ],
+  "negatives": [
+    "Mediation",
+    "carrier reserve"
+  ]
+}

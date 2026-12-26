@@ -1,0 +1,127 @@
+{
+  "spans": [
+    {
+      "text": "Pinewood Clinical Research Ltd.",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Atlas Data Services GmbH",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Genevieve Okafor-Hale",
+      "category": "person",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "text": "Engagement ID PCR-2024-117",
+      "category": "id",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "$640,000.00",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "$812,000.00",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "April 3, 2025",
+      "category": "date_operative",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "g.okaforhale@pinewoodcr.example",
+      "category": "email",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "February 1, 2024",
+      "category": "date_operative",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "negatives": [
+    "Original Agreement",
+    "full force and effect",
+    "executed in counterparts"
+  ]
+}

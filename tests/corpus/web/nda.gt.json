@@ -1,0 +1,42 @@
+{
+  "expected": [
+    {
+      "text": "Brightwater Analytics LLC",
+      "category": "org"
+    },
+    {
+      "text": "Caldera Robotics Corp.",
+      "category": "org"
+    },
+    {
+      "text": "Theodore Vance",
+      "category": "person"
+    },
+    {
+      "text": "theodore.vance@brightwater.example",
+      "category": "email"
+    },
+    {
+      "text": "(415) 555-0182",
+      "category": "phone"
+    },
+    {
+      "text": "$2,450,000.00",
+      "category": "amount"
+    },
+    {
+      "text": "March 14, 2025",
+      "category": "date_operative"
+    },
+    {
+      "text": "DEAL-2025-0312",
+      "category": "id"
+    }
+  ],
+  "negatives": [
+    "Mutual Non-Disclosure Agreement",
+    "disclosing party",
+    "material breach",
+    "liquidated damages"
+  ]
+}

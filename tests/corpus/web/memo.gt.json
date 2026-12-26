@@ -1,0 +1,42 @@
+{
+  "expected": [
+    {
+      "text": "Halcyon Logistics Inc.",
+      "category": "org"
+    },
+    {
+      "text": "Greenfield Capital Partners LLC",
+      "category": "org"
+    },
+    {
+      "text": "Beatrice Mwangi",
+      "category": "person"
+    },
+    {
+      "text": "b.mwangi@greenfieldcap.example",
+      "category": "email"
+    },
+    {
+      "text": "(628) 555-0144",
+      "category": "phone"
+    },
+    {
+      "text": "$1,875,000.00",
+      "category": "amount"
+    },
+    {
+      "text": "April 2, 2025",
+      "category": "date_operative"
+    },
+    {
+      "text": "CASE-2025-7781",
+      "category": "id"
+    }
+  ],
+  "negatives": [
+    "Settlement Memorandum",
+    "settling party",
+    "closing date",
+    "Lead counsel"
+  ]
+}

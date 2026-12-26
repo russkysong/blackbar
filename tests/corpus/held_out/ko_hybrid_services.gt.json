@@ -1,0 +1,30 @@
+{
+  "spans": [
+    {"text": "주식회사 한빛테크", "category": "org"},
+    {"text": "한빛", "category": "org"},
+    {"text": "LG전자 주식회사", "category": "org"},
+    {"text": "Helen Carter", "category": "person"},
+    {"text": "카터", "category": "person"},
+    {"text": "John Smith", "category": "person"},
+    {"text": "김민준", "category": "person"},
+    {"text": "알렉산더 모건", "category": "person"},
+    {"text": "Alexander Morgan", "category": "person"},
+    {"text": "2026년 2월 23일", "category": "date_operative"},
+    {"text": "2026년 12월 31일", "category": "date_operative"},
+    {"text": "15,000,000원", "category": "amount"},
+    {"text": "서울특별시 강남구 테헤란로 123", "category": "address"},
+    {"text": "900101-1234567", "category": "gov_id"},
+    {"text": "02-123-4567", "category": "phone"},
+    {"text": "010-9876-5432", "category": "phone"},
+    {"text": "h.carter@hanbit.example", "category": "email"},
+    {"text": "104-86-56659", "category": "gov_id"}
+  ],
+  "negatives": [
+    "계약서",
+    "용역",
+    "공급",
+    "업무상 비밀",
+    "하도급사",
+    "외부 자문위원"
+  ]
+}

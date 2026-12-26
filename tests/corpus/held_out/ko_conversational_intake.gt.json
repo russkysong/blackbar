@@ -1,0 +1,18 @@
+{
+  "spans": [
+    {"text": "홍길동", "category": "person"},
+    {"text": "洪吉童", "category": "person"},
+    {"text": "Hong Gildong", "category": "person"},
+    {"text": "010-1111-2222", "category": "phone"},
+    {"text": "9 0 0 1 0 1 - 1 2 3 4 5 6 7", "category": "gov_id"}
+  ],
+  "negatives": [
+    "민원",
+    "상담",
+    "계약서",
+    "용역",
+    "시행일자",
+    "감사기간",
+    "일반적인 안내"
+  ]
+}

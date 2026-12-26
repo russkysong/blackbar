@@ -1,0 +1,56 @@
+{
+  "spans": [
+    {
+      "text": "Tanaka Hiroko",
+      "category": "person"
+    },
+    {
+      "text": "田中 寛子",
+      "category": "person"
+    },
+    {
+      "text": "22/09/1988",
+      "category": "date"
+    },
+    {
+      "text": "TR7702143",
+      "category": "gov_id"
+    },
+    {
+      "text": "Flat 3, 118 Cranbourne Gardens, Richmond TW10 6QD",
+      "category": "address"
+    },
+    {
+      "text": "hiroko.tnk@mailbox.example",
+      "category": "email"
+    },
+    {
+      "text": "+44 7700 900823",
+      "category": "phone"
+    },
+    {
+      "text": "04-00-04",
+      "category": "id"
+    },
+    {
+      "text": "71926345",
+      "category": "id"
+    },
+    {
+      "text": "Alistair McGregor-Boyd",
+      "category": "person"
+    },
+    {
+      "text": "+44 131 496 0632",
+      "category": "phone"
+    },
+    {
+      "text": "1 September 2026",
+      "category": "date_operative"
+    }
+  ],
+  "negatives": [
+    "New Hire Record",
+    "Emergency contact"
+  ]
+}

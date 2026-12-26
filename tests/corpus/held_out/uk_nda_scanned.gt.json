@@ -1,0 +1,61 @@
+{
+  "spans": [
+    {
+      "text": "Harrowgate Analytics Ltd",
+      "category": "org"
+    },
+    {
+      "text": "Pennine Data Systems Ltd",
+      "category": "org"
+    },
+    {
+      "text": "09284417",
+      "category": "id"
+    },
+    {
+      "text": "3 Bishopsgate Churchyard, London EC2M 3TJ",
+      "category": "address"
+    },
+    {
+      "text": "Unit 7, Calder Business Park, Wakefield WF4 3FL",
+      "category": "address"
+    },
+    {
+      "text": "14 March 2026",
+      "category": "date_operative"
+    },
+    {
+      "text": "£12,500.00",
+      "category": "amount"
+    },
+    {
+      "text": "England and Wales",
+      "category": "jurisdiction"
+    },
+    {
+      "text": "England",
+      "category": "jurisdiction"
+    },
+    {
+      "text": "+44 20 7946 0958",
+      "category": "phone"
+    },
+    {
+      "text": "e.whitcombe@harrowgate.example",
+      "category": "email"
+    },
+    {
+      "text": "Eleanor Whitcombe",
+      "category": "person"
+    },
+    {
+      "text": "Rajesh Banerjee",
+      "category": "person"
+    }
+  ],
+  "negatives": [
+    "Confidential Information",
+    "five (5) years",
+    "Head of Legal"
+  ]
+}

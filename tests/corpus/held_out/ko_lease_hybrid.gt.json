@@ -1,0 +1,25 @@
+{
+  "spans": [
+    {"text": "한빛부동산 주식회사", "category": "org"},
+    {"text": "한빛", "category": "org"},
+    {"text": "LG전자 주식회사", "category": "org"},
+    {"text": "Emily Walsh", "category": "person"},
+    {"text": "월시", "category": "person"},
+    {"text": "50,000,000원", "category": "amount"},
+    {"text": "2,500,000원", "category": "amount"},
+    {"text": "2026년 3월 1일", "category": "date_operative"},
+    {"text": "2028년 2월 28일", "category": "date_operative"},
+    {"text": "서울특별시 마포구 월드컵북로 396", "category": "address"},
+    {"text": "900101-1000006", "category": "gov_id"},
+    {"text": "02-345-6789", "category": "phone"},
+    {"text": "e.walsh@tenant.example", "category": "email"}
+  ],
+  "negatives": [
+    "임대차",
+    "관리회사",
+    "원상회복",
+    "관리비",
+    "주차 규정",
+    "목적물"
+  ]
+}

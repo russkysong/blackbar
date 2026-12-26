@@ -1,0 +1,147 @@
+{
+  "spans": [
+    {
+      "text": "Korhonen Property Group LLC",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 3,
+          "count": 1
+        },
+        {
+          "page": 4,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Bluestem Therapeutics Inc.",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 4,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Astrid Korhonen",
+      "category": "person",
+      "occurrences": [
+        {
+          "page": 3,
+          "count": 1
+        },
+        {
+          "page": 4,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "text": "Suite 1200, 355 Harborview Plaza, San Diego, California 92101",
+      "category": "address",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 3,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "PO Box 7740, La Jolla, California 92038",
+      "category": "address",
+      "occurrences": [
+        {
+          "page": 3,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "$44,750.00",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 3,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "$89,500.00",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "January 1, 2026",
+      "category": "date_operative",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 4,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "December 31, 2030",
+      "category": "date_operative",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Lease Ref. KPG-SD-1200",
+      "category": "id",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 4,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "negatives": [
+    "OFFICE LEASE AGREEMENT",
+    "Security Deposit",
+    "Permitted Use",
+    "month-to-month tenancy",
+    "rentable square feet"
+  ]
+}

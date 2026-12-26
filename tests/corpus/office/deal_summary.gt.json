@@ -1,0 +1,45 @@
+{
+  "expected": [
+    {
+      "text": "Greenfield Capital Partners LLC",
+      "category": "org"
+    },
+    {
+      "text": "Halcyon Logistics Inc.",
+      "category": "org"
+    },
+    {
+      "text": "Beatrice Mwangi",
+      "category": "person"
+    },
+    {
+      "text": "Theodore Vance",
+      "category": "person"
+    },
+    {
+      "text": "b.mwangi@greenfieldcap.example",
+      "category": "email"
+    },
+    {
+      "text": "(415) 555-0182",
+      "category": "phone"
+    },
+    {
+      "text": "$2,450,000.00",
+      "category": "amount"
+    },
+    {
+      "text": "March 14, 2025",
+      "category": "date_operative"
+    },
+    {
+      "text": "Matter No. GFC-2025-0091",
+      "category": "id"
+    }
+  ],
+  "negatives": [
+    "Lead partner",
+    "Close date",
+    "Acquirer"
+  ]
+}

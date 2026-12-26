@@ -1,0 +1,61 @@
+{
+  "spans": [
+    {
+      "text": "Alexandra Konstantinopoulos Vandermeer",
+      "category": "person",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "text": "Transcontinental Maritime Logistics Corporation",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "$925,000.00",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "October 21, 2025",
+      "category": "date_operative",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "negatives": [
+    "CONSULTING AGREEMENT",
+    "Independent Contractor",
+    "advisory services"
+  ]
+}

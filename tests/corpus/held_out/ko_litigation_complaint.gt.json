@@ -1,0 +1,17 @@
+{
+  "spans": [
+    {"text": "한서윤", "category": "person"},
+    {"text": "오도현", "category": "person"},
+    {"text": "법무법인(유한) 한결", "category": "org"},
+    {"text": "15,000,000원", "category": "amount"},
+    {"text": "2024년 5월 12일", "category": "date_operative"},
+    {"text": "2024년 9월 3일", "category": "date_operative"},
+    {"text": "서울특별시 마포구 월드컵북로 396", "category": "address"},
+    {"text": "인천광역시 연수구 컨벤시아대로 165", "category": "address"},
+    {"text": "박지훈", "category": "person"},
+    {"text": "110-234-567890", "category": "bank"},
+    {"text": "010-8765-4321", "category": "phone"},
+    {"text": "s.han@hanmail.example", "category": "email"}
+  ],
+  "negatives": ["계약", "합의", "당사자"]
+}

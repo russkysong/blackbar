@@ -1,0 +1,57 @@
+{
+  "spans": [
+    {
+      "text": "Vantablue Systems B.V.",
+      "category": "org"
+    },
+    {
+      "text": "Ostrander-Hale Insurance Group, Inc.",
+      "category": "org"
+    },
+    {
+      "text": "9 May 2026",
+      "category": "date_operative"
+    },
+    {
+      "text": "Ingrid Van Der Meulen",
+      "category": "person"
+    },
+    {
+      "text": "Oluwaseun Adeyemi",
+      "category": "person"
+    },
+    {
+      "text": "Zsófia Németh-Kovács",
+      "category": "person"
+    },
+    {
+      "text": "EUR 21,300.00",
+      "category": "amount"
+    },
+    {
+      "text": "EUR 17,850.00",
+      "category": "amount"
+    },
+    {
+      "text": "EUR 14,200.00",
+      "category": "amount"
+    },
+    {
+      "text": "PO-2026-004417",
+      "category": "id"
+    },
+    {
+      "text": "NL91 ABNA 0417 1643 00",
+      "category": "bank"
+    },
+    {
+      "text": "r.ostrander@ohig.example",
+      "category": "email"
+    }
+  ],
+  "negatives": [
+    "Amendment No. 4",
+    "Solution architect",
+    "rate card"
+  ]
+}

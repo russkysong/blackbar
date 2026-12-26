@@ -1,0 +1,61 @@
+{
+  "expected_redacted_values": [
+    "Northwind Trading LLC",
+    "MAT-2024-0731",
+    "14 March 2024",
+    "Vertex Dynamics Corporation",
+    "Jonathan Reyes",
+    "jonathan.reyes@vertexdyn.com",
+    "+1 (415) 555-0182",
+    "$1,250,000",
+    "500 Howard Street",
+    "742 Evergreen Terrace",
+    "Maria K. Whitfield"
+  ],
+  "sensitive_spans": [
+    {
+      "text": "Northwind Trading LLC",
+      "category": "org"
+    },
+    {
+      "text": "MAT-2024-0731",
+      "category": "matter_id"
+    },
+    {
+      "text": "14 March 2024",
+      "category": "date_operative"
+    },
+    {
+      "text": "Vertex Dynamics Corporation",
+      "category": "org"
+    },
+    {
+      "text": "Jonathan Reyes",
+      "category": "person"
+    },
+    {
+      "text": "jonathan.reyes@vertexdyn.com",
+      "category": "email"
+    },
+    {
+      "text": "+1 (415) 555-0182",
+      "category": "phone"
+    },
+    {
+      "text": "$1,250,000",
+      "category": "amount"
+    },
+    {
+      "text": "500 Howard Street",
+      "category": "address"
+    },
+    {
+      "text": "742 Evergreen Terrace",
+      "category": "address"
+    },
+    {
+      "text": "Maria K. Whitfield",
+      "category": "person"
+    }
+  ]
+}

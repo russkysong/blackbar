@@ -1,0 +1,46 @@
+{
+  "expected_redacted_values": [
+    "2024-09-02",
+    "Globex Industries Inc",
+    "Initech Software Ltd",
+    "Helena Vossberg",
+    "helena.vossberg@globex.io",
+    "555-204-9911",
+    "$75,000",
+    "DEAL-2024-1188"
+  ],
+  "sensitive_spans": [
+    {
+      "text": "2024-09-02",
+      "category": "date_operative"
+    },
+    {
+      "text": "Globex Industries Inc",
+      "category": "org"
+    },
+    {
+      "text": "Initech Software Ltd",
+      "category": "org"
+    },
+    {
+      "text": "Helena Vossberg",
+      "category": "person"
+    },
+    {
+      "text": "helena.vossberg@globex.io",
+      "category": "email"
+    },
+    {
+      "text": "555-204-9911",
+      "category": "phone"
+    },
+    {
+      "text": "$75,000",
+      "category": "amount"
+    },
+    {
+      "text": "DEAL-2024-1188",
+      "category": "matter_id"
+    }
+  ]
+}

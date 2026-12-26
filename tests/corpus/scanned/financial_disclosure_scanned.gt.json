@@ -1,0 +1,208 @@
+{
+  "spans": [
+    {
+      "text": "Meridian Trust Holdings LLC",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Beatrice Mwangi",
+      "category": "person",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "text": "b.mwangi@meridiantrust.example",
+      "category": "email",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "+44 20 7946 0958",
+      "category": "phone",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "545-12-0734",
+      "category": "ssn",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "923-84-1297",
+      "category": "ssn",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "4539 1488 0343 6467",
+      "category": "credit_card",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "GB29 NWBK 6016 1331 9268 19",
+      "category": "bank",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "021000021",
+      "category": "bank",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Passport No. X8273645",
+      "category": "gov_id",
+      "occurrences": [
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Driver's License No. D4471882",
+      "category": "gov_id",
+      "occurrences": [
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "192.168.10.45",
+      "category": "ip",
+      "occurrences": [
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "2001:0db8:85a3::8a2e:0370:7334",
+      "category": "ip",
+      "occurrences": [
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "https://pay.meridian.example/w/88213",
+      "category": "url",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2",
+      "category": "crypto",
+      "occurrences": [
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
+      "category": "crypto",
+      "occurrences": [
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "0x52908400098527886E0F7030069857D2E4169EE7",
+      "category": "crypto",
+      "occurrences": [
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "$48,200.00",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "November 7, 2025",
+      "category": "date_operative",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "negatives": [
+    "4539 1488 0343 6468",
+    "12:30:45",
+    "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN3",
+    "Courier reference TRK88213X"
+  ]
+}

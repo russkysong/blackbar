@@ -1,0 +1,48 @@
+{
+  "spans": [
+    {
+      "text": "Solveig Andrássy",
+      "category": "person"
+    },
+    {
+      "text": "Keystone Escrow Services LLC",
+      "category": "org"
+    },
+    {
+      "text": "2026-0417",
+      "category": "id"
+    },
+    {
+      "text": "$62,500.00",
+      "category": "amount"
+    },
+    {
+      "text": "$41.17",
+      "category": "amount"
+    },
+    {
+      "text": "5 March 2026",
+      "category": "date"
+    },
+    {
+      "text": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+      "category": "crypto"
+    },
+    {
+      "text": "011401533",
+      "category": "bank"
+    },
+    {
+      "text": "00447719",
+      "category": "id"
+    },
+    {
+      "text": "s.andrassy@keystoneescrow.example",
+      "category": "email"
+    }
+  ],
+  "negatives": [
+    "Escrow closing memo",
+    "paralegal"
+  ]
+}

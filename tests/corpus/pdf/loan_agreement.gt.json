@@ -1,0 +1,151 @@
+{
+  "spans": [
+    {
+      "text": "Quarrystone Capital Partners LP",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Verdant Mills Manufacturing Co.",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Henrietta Boateng",
+      "category": "person",
+      "occurrences": [
+        {
+          "page": 3,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "text": "Marcus Lindqvist",
+      "category": "person",
+      "occurrences": [
+        {
+          "page": 2,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "text": "$3,400,000.00",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 4,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "$71,250.00",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 4,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Account No. 4471-882019-3",
+      "category": "id",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "June 30, 2025",
+      "category": "date_operative",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "June 30, 2030",
+      "category": "date_operative",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "(617) 555-0163",
+      "category": "phone",
+      "occurrences": [
+        {
+          "page": 3,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "negatives": [
+    "TERM LOAN AGREEMENT",
+    "EVENTS OF DEFAULT",
+    "Negative Pledge",
+    "permitted liens",
+    "working capital"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "spans": [
+    {"text": "정하늘", "category": "person"},
+    {"text": "푸른희망센터", "category": "org"},
+    {"text": "90101 1234567", "category": "gov_id"},
+    {"text": "０１０－５５５５－０１２３", "category": "phone"},
+    {"text": "1976.08.08", "category": "date"},
+    {"text": "경북 경주시 동천동 새봄로 21", "category": "address"}
+  ],
+  "negatives": [
+    "입사 서류",
+    "점검표",
+    "이력서",
+    "추천서",
+    "공적조서",
+    "계약서",
+    "성별",
+    "임신",
+    "이민",
+    "대리",
+    "직 위",
+    "소 속"
+  ]
+}

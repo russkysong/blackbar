@@ -1,0 +1,21 @@
+{
+  "spans": [
+    {"text": "이수진", "category": "person"},
+    {"text": "강현우", "category": "person"},
+    {"text": "윤서아", "category": "person"},
+    {"text": "박도윤", "category": "person"},
+    {"text": "인천광역시 연수구 컨벤시아대로 165", "category": "address"},
+    {"text": "010-3333-4444", "category": "phone"},
+    {"text": "s.lee@form.example", "category": "email"},
+    {"text": "1992년 7월 7일", "category": "date"},
+    {"text": "2024년 6월 10일", "category": "date_operative"}
+  ],
+  "negatives": [
+    "행정 서식",
+    "샘플",
+    "성함",
+    "피의자",
+    "피해자",
+    "신고인"
+  ]
+}

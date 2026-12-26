@@ -1,0 +1,46 @@
+{
+  "expected_redacted_values": [
+    "January 15, 2025",
+    "Samuel O. Adeyemi",
+    "Brightline Holdings LLC",
+    "$185,000",
+    "Priya Nair",
+    "priya.nair@brightline.example",
+    "312-555-7788",
+    "1200 Market Avenue"
+  ],
+  "sensitive_spans": [
+    {
+      "text": "January 15, 2025",
+      "category": "date_operative"
+    },
+    {
+      "text": "Samuel O. Adeyemi",
+      "category": "person"
+    },
+    {
+      "text": "Brightline Holdings LLC",
+      "category": "org"
+    },
+    {
+      "text": "$185,000",
+      "category": "amount"
+    },
+    {
+      "text": "Priya Nair",
+      "category": "person"
+    },
+    {
+      "text": "priya.nair@brightline.example",
+      "category": "email"
+    },
+    {
+      "text": "312-555-7788",
+      "category": "phone"
+    },
+    {
+      "text": "1200 Market Avenue",
+      "category": "address"
+    }
+  ]
+}

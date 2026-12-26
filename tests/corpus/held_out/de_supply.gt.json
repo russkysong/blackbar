@@ -1,0 +1,64 @@
+{
+  "spans": [
+    {
+      "text": "Rheinwerk Praezisionstechnik GmbH",
+      "category": "org"
+    },
+    {
+      "text": "Meridian Fastening Solutions LLC",
+      "category": "org"
+    },
+    {
+      "text": "Hansaallee 247, 40549 Duesseldorf",
+      "category": "address"
+    },
+    {
+      "text": "1 September 2025",
+      "category": "date_operative"
+    },
+    {
+      "text": "EUR 48.75",
+      "category": "amount"
+    },
+    {
+      "text": "€2,400,000.00",
+      "category": "amount"
+    },
+    {
+      "text": "DE89 3704 0044 0532 0130 00",
+      "category": "bank"
+    },
+    {
+      "text": "COBADEFFXXX",
+      "category": "id"
+    },
+    {
+      "text": "Anneliese Bergström",
+      "category": "person"
+    },
+    {
+      "text": "Marcus T. Whitfield",
+      "category": "person"
+    },
+    {
+      "text": "+49 211 555 0114",
+      "category": "phone"
+    },
+    {
+      "text": "a.bergstroem@rheinwerk.example",
+      "category": "email"
+    },
+    {
+      "text": "Germany",
+      "category": "jurisdiction"
+    },
+    {
+      "text": "Frankfurt",
+      "category": "jurisdiction"
+    }
+  ],
+  "negatives": [
+    "Framework Supply Agreement",
+    "unit price"
+  ]
+}

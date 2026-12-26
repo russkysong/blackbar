@@ -1,0 +1,193 @@
+{
+  "spans": [
+    {
+      "text": "Acme Holdings LLC",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 2
+        },
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 1
+        },
+        {
+          "page": 3,
+          "count": 1
+        },
+        {
+          "page": 4,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "text": "Birchwood Analytics Inc.",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 4,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Margaret Ellison",
+      "category": "person",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 2
+        },
+        {
+          "page": 3,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "text": "Theodore Vance",
+      "category": "person",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 4,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "text": "4821 Sycamore Avenue, Suite 300, Portland, Oregon 97204",
+      "category": "address",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 1
+        },
+        {
+          "page": 3,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "m.ellison@acmeholdings.example",
+      "category": "email",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "(503) 555-0147",
+      "category": "phone",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "$1,250,000.00",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "$18,500.00",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "March 14, 2025",
+      "category": "date_operative",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 3,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Matter No. ACM-2025-0042",
+      "category": "id",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 1
+        },
+        {
+          "page": 5,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "negatives": [
+    "MASTER SERVICES AGREEMENT",
+    "Confidential Information",
+    "Limitation of Liability",
+    "statement of work",
+    "twenty-four (24) months"
+  ]
+}

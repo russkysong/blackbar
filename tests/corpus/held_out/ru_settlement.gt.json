@@ -1,0 +1,52 @@
+{
+  "spans": [
+    {
+      "text": "Severnaya Maritime Logistics OOO",
+      "category": "org"
+    },
+    {
+      "text": "Harborline Freight Forwarders Inc.",
+      "category": "org"
+    },
+    {
+      "text": "SML",
+      "category": "org"
+    },
+    {
+      "text": "12 November 2025",
+      "category": "date_operative"
+    },
+    {
+      "text": "Dmitri Arkadyevich Volkov",
+      "category": "person"
+    },
+    {
+      "text": "Дмитрий Аркадьевич Волков",
+      "category": "person"
+    },
+    {
+      "text": "USD 310,000.00",
+      "category": "amount"
+    },
+    {
+      "text": "24 Naberezhnaya Tarasa Shevchenko, Moscow 121151",
+      "category": "address"
+    },
+    {
+      "text": "d.volkov@sml.example",
+      "category": "email"
+    },
+    {
+      "text": "+7 495 555 0190",
+      "category": "phone"
+    },
+    {
+      "text": "New York",
+      "category": "jurisdiction"
+    }
+  ],
+  "negatives": [
+    "Settlement and Release Agreement",
+    "claimant"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "spans": [
+    {"text": "법무법인(유한) 새봄", "category": "org"},
+    {"text": "새봄", "category": "org"},
+    {"text": "Acme Korea LLC", "category": "org"},
+    {"text": "최유진", "category": "person"},
+    {"text": "유진", "category": "person"},
+    {"text": "Minjun Kim", "category": "person"},
+    {"text": "김민준", "category": "person"},
+    {"text": "911124-5678906", "category": "gov_id"},
+    {"text": "11-22-123456-78", "category": "gov_id"},
+    {"text": "M123A4567", "category": "gov_id"},
+    {"text": "104-82-13138", "category": "gov_id"},
+    {"text": "2025년 1월 1일", "category": "date_operative"},
+    {"text": "2025년 12월 31일", "category": "date_operative"},
+    {"text": "경기도 성남시 분당구 판교역로 235", "category": "address"},
+    {"text": "010-2345-6789", "category": "phone"},
+    {"text": "y.choi@saebom.example", "category": "email"}
+  ],
+  "negatives": [
+    "근로계약",
+    "비밀유지",
+    "급여 체계",
+    "인사 평가",
+    "외부 협력사",
+    "업무상 비밀"
+  ]
+}

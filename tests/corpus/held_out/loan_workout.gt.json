@@ -1,0 +1,61 @@
+{
+  "spans": [
+    {
+      "text": "Grandview Mercantile Bank, N.A.",
+      "category": "org"
+    },
+    {
+      "text": "Bluestem Orchard Holdings LLC",
+      "category": "org"
+    },
+    {
+      "text": "Sanderson & Vail LLP",
+      "category": "org"
+    },
+    {
+      "text": "4400-88213-07",
+      "category": "id"
+    },
+    {
+      "text": "8834412907",
+      "category": "id"
+    },
+    {
+      "text": "021000021",
+      "category": "bank"
+    },
+    {
+      "text": "$2,347,912.55",
+      "category": "amount"
+    },
+    {
+      "text": "$450.00",
+      "category": "amount"
+    },
+    {
+      "text": "October 3, 2025",
+      "category": "date_operative"
+    },
+    {
+      "text": "December 31, 2027",
+      "category": "date_operative"
+    },
+    {
+      "text": "Beatrice Whitlock",
+      "category": "person"
+    },
+    {
+      "text": "Douglas M. Abernathy",
+      "category": "person"
+    },
+    {
+      "text": "bwhitlock@svlaw.example",
+      "category": "email"
+    }
+  ],
+  "negatives": [
+    "Lender",
+    "Borrower",
+    "Late charges"
+  ]
+}

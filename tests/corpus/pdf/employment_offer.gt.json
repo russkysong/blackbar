@@ -1,0 +1,115 @@
+{
+  "spans": [
+    {
+      "text": "Halverson & Reed LLP",
+      "category": "org",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 2
+        },
+        {
+          "page": 1,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 2
+        },
+        {
+          "page": 3,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Daniel Okonkwo",
+      "category": "person",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "text": "917 Glenbrook Terrace, Apartment 4C, Stamford, Connecticut 06901",
+      "category": "address",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "$215,000",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "$32,000",
+      "category": "amount",
+      "occurrences": [
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "September 15, 2025",
+      "category": "date_operative",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 1,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "Employee ID HR-88412",
+      "category": "id",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        },
+        {
+          "page": 2,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "text": "d.okonkwo@halversonreed.example",
+      "category": "email",
+      "occurrences": [
+        {
+          "page": 0,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "negatives": [
+    "OFFER OF EMPLOYMENT",
+    "Senior Associate",
+    "background check",
+    "At-Will Employment",
+    "Human Resources"
+  ]
+}
