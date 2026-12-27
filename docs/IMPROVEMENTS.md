@@ -71,11 +71,14 @@ PyMuPDF/LibreOffice/Tesseract run in-process (LibreOffice as subprocess). Note i
 run conversion in a child process with resource limits. Not a rewrite.
 
 ### P3 — engineering
-- **CI added** (`.github/workflows/ci.yml`): frontend tests+build on ubuntu;
-  python `pytest -m "not slow"` on ubuntu with the two spaCy models. Verified
-  locally on Windows: frontend 118/118 + build OK; python 4192 passed / 46 failed
-  (Windows-specific: 0o600 vs 0o666 mode assertions, chromium/LibreOffice
-  dependent tests). Check the first ubuntu run before trusting it.
+- **CI added** (`.github/workflows/ci.yml`): frontend tests+build on ubuntu (green),
+  python `pytest -m "not slow"` on ubuntu. What the runner needs: `fonts-noto-cjk`,
+  `tesseract-ocr`, `tesseract-ocr-kor`, `pip install -e '.[dev,proof]'`, and the
+  two spaCy downloads with retry (GitHub release fetch is flaky). Result on
+  ubuntu: 4294 passed, 40 skipped, 1 failed — an OCR end-to-end test
+  (`test_scanned_detection_via_ocr`); the step is `continue-on-error` until the
+  OCR tests are made font/runner independent. Locally on Windows: frontend 118/118,
+  python 4192 passed / 46 failed (mode-bit and LibreOffice/chromium dependent).
 - Warm the spaCy/GLiNER detectors once per process instead of per `build_engine`
   call; cap concurrent detection jobs.
 - Stream 200 MB uploads to disk instead of `b"".join` in memory.
