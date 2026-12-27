@@ -41,6 +41,8 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk tesseract-ocr tesseract-ocr-kor
       - run: python -m pip install -e '.[dev,proof]'
-      - run: python -m spacy download en_core_web_md
-      - run: python -m spacy download ko_core_news_sm
+      - run: |
+          for m in en_core_web_md ko_core_news_sm; do
+            for i in 1 2 3; do python -m spacy download "$m" && break; sleep 10; done
+          done
       - run: python -m pytest -q -m "not slow"
