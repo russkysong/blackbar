@@ -27,6 +27,12 @@ def build_receipt(manifest: Manifest) -> dict:
         "review_complete": manifest.review_complete,
         "unattended_accept_all": manifest.unattended_accept_all,
         "extraction_safe": manifest.extraction_safe,
+        "source_had_covered_text": manifest.source_had_covered_text,
+        # Flatten export record: style + per-page pixel hashes. Page hashes are
+        # pixel digests — no text — so they stay receipt-safe.
+        **({"flatten": True, "flatten_page_hashes": [h for h in manifest.flatten_page_hashes
+                                                     if isinstance(h, str) and h]}
+           if manifest.flatten else {}),
         "verification": {
             "extraction_safe": manifest.extraction_safe,
             "extractors": [item for item in manifest.verification.get("extractors", [])
@@ -144,4 +150,5 @@ def build_manifest(
         review_complete=len(pending) == 0,
         unattended_accept_all=unattended_accept_all,
         vault_fingerprint=_vault_fingerprint(settings.pseudonyms_path),
+        source_had_covered_text=state.meta.source_had_covered_text,
     )

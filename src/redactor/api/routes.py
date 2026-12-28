@@ -28,6 +28,8 @@ from redactor.api.schemas import (
     ImageRegion,
     ImageRegionsResponse,
     JobStatus,
+    LeakItem,
+    LeakResponse,
     PreviewRequest,
     ProposalBulkPatch,
     ProposalList,
@@ -197,6 +199,37 @@ def get_file(request: Request, doc_id: str) -> FileResponse:
     state = _state_or_404(store, doc_id)
     return FileResponse(
         store.render_pdf(doc_id, state.meta.kind), media_type="application/pdf"
+    )
+
+
+@router.get("/documents/{doc_id}/leaks", response_model=LeakResponse)
+def get_leaks(request: Request, doc_id: str) -> LeakResponse:
+    """X-ray leak scan of the uploaded source: text an opaque fill covers.
+
+    PDFs are scanned from the original file; Office/HTML/Markdown sources go
+    through their LibreOffice proof (Word's own shape layer is not visible in
+    the proof). Reports only — never a refusal.
+    """
+    store = _store(request)
+    state = _state_or_404(store, doc_id)
+    from redactor.pdf.bad_redactions import scan_pdf
+
+    if state.meta.kind == "pdf":
+        source = store.original_pdf(doc_id)
+    else:
+        source = store.source_proof_pdf(doc_id)
+        if not source.is_file():
+            return LeakResponse(doc_id=doc_id, source_had_covered_text=False, leaks=[])
+    scan = scan_pdf(source)
+    leaks = [
+        LeakItem(page=leak.page, text=leak.text, bbox=leak.bbox)
+        for page in sorted(scan.pages)
+        for leak in scan.pages[page]
+    ]
+    return LeakResponse(
+        doc_id=doc_id,
+        source_had_covered_text=scan.source_had_covered_text,
+        leaks=leaks,
     )
 
 
@@ -598,6 +631,7 @@ def export(request: Request, doc_id: str, body: ExportRequest | None = None) -> 
             acknowledge_scanned=bool(body and body.acknowledge_scanned),
             mode=mode,
             require_all_reviewed=bool(body and body.require_all_reviewed),
+            flatten=bool(body and body.flatten),
         )
     except service.ExportRefused as exc:
         from redactor.api.errors import http_error

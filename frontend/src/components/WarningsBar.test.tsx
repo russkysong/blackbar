@@ -147,3 +147,31 @@ it('names doubtful places once and does not repeat the OCR line', () => {
   expect(html).toContain('Page 1 was read with OCR')
   expect(html).not.toContain('OCR indexed')
 })
+
+it('warns when the uploaded source had text hidden under boxes', () => {
+  useStore.setState({
+    meta: {
+      id: 'abc', filename: 'covered.pdf', page_count: 1, page_sizes: [[612, 792]],
+      sha256: '0'.repeat(64), kind: 'pdf', scanned_pages: [],
+      source_had_covered_text: true,
+    },
+    detection: { status: 'done', done_chunks: 0, total_chunks: 0, warnings: [], error: null },
+    proposals: [],
+  })
+  const html = renderToStaticMarkup(<WarningsBar />)
+  expect(html).toContain('text hidden under black or coloured boxes')
+})
+
+it('says nothing about covered text when the source was clean', () => {
+  useStore.setState({
+    meta: {
+      id: 'abc', filename: 'clean.pdf', page_count: 1, page_sizes: [[612, 792]],
+      sha256: '0'.repeat(64), kind: 'pdf', scanned_pages: [],
+      source_had_covered_text: false,
+    },
+    detection: { status: 'done', done_chunks: 0, total_chunks: 0, warnings: [], error: null },
+    proposals: [],
+  })
+  const html = renderToStaticMarkup(<WarningsBar />)
+  expect(html).not.toContain('black or coloured boxes')
+})

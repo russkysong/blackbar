@@ -112,6 +112,27 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Export even when scanned/image-only pages were found (their content is NOT redacted)",
     )
+    redact.add_argument(
+        "--flatten",
+        action="store_true",
+        help="Rebuild each page as 300 dpi pixels with no text layer "
+        "(nothing selectable, searchable or copyable)",
+    )
+    redact.add_argument(
+        "--require-reviewed",
+        action="store_true",
+        help="Refuse export while any proposal is still unreviewed (PROPOSED) "
+        "instead of auto-accepting everything",
+    )
+
+    leaks = sub.add_parser(
+        "leaks",
+        help="X-ray a file: report text hidden under opaque fills (before any redaction)",
+    )
+    leaks.add_argument(
+        "input",
+        help="File to scan (PDF, or an office source scanned via its proof)",
+    )
 
     args = parser.parse_args(argv)
     activate()
@@ -140,6 +161,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "redact":
         return _redact(args)
+    if args.command == "leaks":
+        return _leaks(args)
 
     return 1
 
@@ -382,6 +405,67 @@ def _free_port() -> int:
         return int(sock.getsockname()[1])
 
 
+def _leaks(args) -> int:
+    """X-ray a file: text hidden under opaque fills, reported before redaction.
+
+    The scan answers one question about the UPLOADED file: is there text an
+    opaque rectangle covers? It never refuses and never mutates anything.
+    """
+    from redactor.pdf.bad_redactions import scan_source
+
+    input_path = Path(args.input)
+    if not input_path.is_file():
+        print(f"no such file: {input_path}", file=sys.stderr)
+        return 1
+
+    suffix = input_path.suffix.lower().lstrip(".")
+    source = input_path
+    if suffix in ("doc", "docx", "hwp", "hwpx", "pptx", "xlsx", "html", "htm", "md", "markdown"):
+        # Office sources have no drawing-layer coverage of their own; scan
+        # the mandatory PDF proof instead, which mirrors the page content.
+        needs_libreoffice = suffix == "doc" or (suffix == "hwp" and not _hwp_native(input_path))
+        if needs_libreoffice:
+            from redactor.office.convert import soffice_status
+
+            ok, diagnostic = soffice_status(for_proofs=False)
+            if not ok:
+                print(diagnostic or f"{suffix.upper()} needs LibreOffice for conversion.",
+                      file=sys.stderr)
+                return 1
+        from redactor.config import get_settings
+        from redactor.session.store import SessionStore
+
+        store = SessionStore(get_settings().sessions_dir)
+        # Upload renders the mandatory source proof (LibreOffice for .doc,
+        # the file itself otherwise); that proof is the reviewable surface.
+        doc_id = store.create_document(input_path.name, input_path.read_bytes())
+        proof = store.source_proof_pdf(doc_id)
+        source = proof if proof.exists() else input_path
+
+    scan = scan_source(source)
+    if not scan.source_had_covered_text:
+        print("No text hidden under boxes — the source is clean.")
+        return 0
+
+    total = scan.leak_count
+    print(f"{total} text run{'s' if total != 1 else ''} hidden under opaque fills:")
+    for page_no in sorted(scan.pages):
+        for leak in scan.pages[page_no]:
+            x0, y0, x1, y1 = leak.bbox
+            snippet = leak.text.strip()
+            if len(snippet) > 60:
+                snippet = snippet[:57] + "..."
+            print(f"  page {page_no + 1}  [{x0:.0f},{y0:.0f},{x1:.0f},{y1:.0f}]  {snippet!r}")
+    print("The export is still clean — this is about the uploaded file.")
+    return 0
+
+
+def _hwp_native(path: Path) -> bool:
+    from redactor.hwpx.from_hwp import hwp_converter_available
+
+    return hwp_converter_available()
+
+
 def _redact(args) -> int:
     from redactor.models import ProposalStatus
     from redactor.service import ExportRefused, choose_mode, export_document, run_detection, unsure_note
@@ -443,11 +527,18 @@ def _redact(args) -> int:
     for w in warnings:
         print(f"WARNING: {w}", file=sys.stderr)
 
-    print(
-        "WARNING: headless redact accepts ALL proposals without human review "
-        "(unattended). Prefer `redactor serve` for confidential counsel work.",
-        file=sys.stderr,
-    )
+    if args.require_reviewed:
+        print(
+            "INFO: --require-reviewed: proposals still unreviewed after "
+            "detection will refuse the export (review in `redactor serve`).",
+            file=sys.stderr,
+        )
+    else:
+        print(
+            "WARNING: headless redact accepts ALL proposals without human review "
+            "(unattended). Prefer `redactor serve` for confidential counsel work.",
+            file=sys.stderr,
+        )
 
     with tempfile.TemporaryDirectory() as tmp:
         store = SessionStore(Path(tmp))
@@ -471,6 +562,20 @@ def _redact(args) -> int:
                 return 1
             for warning in state.detection.warnings:
                 print(f"WARNING: {warning}", file=sys.stderr)
+            if args.require_reviewed:
+                pending = [
+                    p for p in state.proposals
+                    if p.status is ProposalStatus.PROPOSED
+                ]
+                if pending:
+                    print(
+                        f"export refused [review_incomplete]: {len(pending)} "
+                        "proposal(s) still unreviewed — accept or reject all "
+                        "proposals before export (use `redactor serve`, or drop "
+                        "--require-reviewed to accept everything).",
+                        file=sys.stderr,
+                    )
+                    return 1
             state.proposals = [
                 p.model_copy(update={"status": ProposalStatus.ACCEPTED})
                 for p in state.proposals
@@ -491,6 +596,7 @@ def _redact(args) -> int:
                         acknowledge_scanned=args.acknowledge_scanned,
                         mode=export_mode,
                         unattended_accept_all=True,
+                        flatten=args.flatten,
                     )
                     break
                 except ExportRefused as exc:

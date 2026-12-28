@@ -75,6 +75,20 @@ export interface DocumentMeta {
   sha256: string
   scanned_pages: ScannedPage[]
   kind: 'pdf' | 'docx' | 'pptx' | 'xlsx' | 'hwpx' | 'html' | 'md'
+  /** X-ray leak scan: the uploaded source had text hidden under opaque fills. */
+  source_had_covered_text?: boolean
+}
+
+export interface LeakItem {
+  page: number
+  text: string
+  bbox: [number, number, number, number]
+}
+
+export interface LeakResponse {
+  doc_id: string
+  source_had_covered_text: boolean
+  leaks: LeakItem[]
 }
 
 export type DetectionLevel = 'standard' | 'thorough'

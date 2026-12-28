@@ -279,6 +279,13 @@ class SessionStore:
             _secure_file(original_pdf)
             with PdfDocument(original_pdf) as pdoc:
                 meta = pdoc.meta(doc_id, filename)
+            # X-ray leak scan on the uploaded original: text hidden under
+            # opaque fills (a "blackbox" the author drew) is reported, never
+            # refused. Reports only; the route re-scans on demand.
+            from redactor.pdf.bad_redactions import scan_pdf
+
+            if scan_pdf(original_pdf).source_had_covered_text:
+                meta = meta.model_copy(update={"source_had_covered_text": True})
             if image_sha:  # record the ORIGINAL image's hash, not the wrapper PDF's
                 meta = meta.model_copy(update={"sha256": image_sha})
         proof = self.source_proof_pdf(doc_id)

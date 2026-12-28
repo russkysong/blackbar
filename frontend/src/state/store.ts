@@ -76,6 +76,9 @@ export interface AppState {
   addWatchTerm: (term: string) => Promise<void>
   exportMode: ExportMode
   setExportMode: (mode: ExportMode) => void
+  /** Rebuild exported pages as pixels with no text layer. */
+  flattenExport: boolean
+  setFlattenExport: (on: boolean) => void
   /** proposal id → alias / pseudonym text for the main-viewer overlay */
   styleLabels: Record<string, string>
   refreshStyleLabels: () => Promise<void>
@@ -352,6 +355,7 @@ export const useStore = create<AppState>((set, get) => {
         styleLabels: {},
         images: [],
         exportMode: 'box',
+        flattenExport: false,
         busy: null,
         error: null,
         notice: null,
@@ -367,6 +371,11 @@ export const useStore = create<AppState>((set, get) => {
       if (mode !== get().exportMode) invalidateExport()
       set({ exportMode: mode })
       void get().refreshStyleLabels()
+    },
+    flattenExport: false,
+    setFlattenExport: (on) => {
+      if (on !== get().flattenExport) invalidateExport()
+      set({ flattenExport: on })
     },
     refreshStyleLabels: async () => {
       const { docId, exportMode } = get()
@@ -705,7 +714,7 @@ export const useStore = create<AppState>((set, get) => {
     },
 
     doExport: async (acknowledgeScanned = false, requireAllReviewed = true) => {
-      const { docId, exportMode } = get()
+      const { docId, exportMode, flattenExport } = get()
       if (!docId) return
       if (get().pendingReviewChanges > 0) {
         set({ notice: 'Wait for review changes to finish saving, then export again.' })
@@ -723,6 +732,7 @@ export const useStore = create<AppState>((set, get) => {
           acknowledgeScanned,
           exportMode,
           requireAllReviewed,
+          flattenExport,
         )
         if (get().docId !== docId) return
         if (reviewRevision !== revision) {

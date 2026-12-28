@@ -88,3 +88,9 @@ run conversion in a child process with resource limits. Not a rewrite.
 ## Done in this pass
 - `.github/workflows/ci.yml` (new).
 - `docs/IMPROVEMENTS.md` (this file).
+- Leak scan (P1): `src/redactor/pdf/bad_redactions.py`, `GET /api/v1/documents/{id}/leaks`,
+  `WarningsBar` surface, `receipt.json` field `source_had_covered_text`.
+- Flatten export (P1): `flatten_to_images()` in `src/redactor/pdf/render.py` (300 dpi,
+  fail closed), `--flatten` CLI flag, `flatten` field on the export API, and a
+  "Flatten export" checkbox in the UI. Receipt records `flatten` + `flatten_page_hashes`.
+- `--require-reviewed` CLI flag (P3): exits 1 while proposals are unreviewed.

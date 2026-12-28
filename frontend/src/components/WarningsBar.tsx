@@ -71,6 +71,17 @@ export function WarningsBar() {
   if (unsure.length > 0) {
     warnings.push({ level: 'warn', text: unsureMessage(unsure), page: unsure[0].page, announcement: true })
   }
+  // X-ray leak scan: the SOURCE had text hidden under opaque fills. The
+  // export is clean either way — this is about the uploaded file, reported
+  // so the reviewer knows where to look. GET /documents/{id}/leaks lists them.
+  if (meta?.source_had_covered_text) {
+    warnings.push({
+      level: 'warn',
+      text:
+        'The uploaded file had text hidden under black or coloured boxes — ' +
+        'visible text underneath can still be copied out of it. Review carefully before exporting.',
+    })
+  }
   for (const w of detection?.warnings ?? []) {
     // The line about OCR pages above already says it, with their numbers.
     if (ocrd.length > 0 && w.startsWith('OCR indexed ')) continue

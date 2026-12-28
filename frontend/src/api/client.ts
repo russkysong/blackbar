@@ -1,6 +1,6 @@
 import type {
   ConfigResponse, DocumentResponse, ExportMode, ExportRefusal, ExportResponse,
-  Health, ImageRegion, JobStatus, PartStatus, Proposal, ProposalStatus, RedactionBox,
+  Health, ImageRegion, JobStatus, LeakResponse, PartStatus, Proposal, ProposalStatus, RedactionBox,
 } from '../types'
 
 const DEFAULT_BASE = '/api/v1'
@@ -160,6 +160,9 @@ export const api = {
   getDocument: (docId: string) =>
     request<DocumentResponse>(`/documents/${docId}`),
 
+  leaks: (docId: string) =>
+    request<LeakResponse>(`/documents/${docId}/leaks`),
+
   deleteDocument: (docId: string) =>
     request<{ deleted: string }>(`/documents/${docId}`, { method: 'DELETE' }),
 
@@ -237,6 +240,7 @@ export const api = {
     acknowledgeScanned: boolean,
     mode: ExportMode,
     requireAllReviewed = true,
+    flatten = false,
   ): Promise<ExportResponse> => {
     const result = await request<ExportResponse>(
       `/documents/${docId}/export`,
@@ -244,6 +248,7 @@ export const api = {
         acknowledge_scanned: acknowledgeScanned,
         mode,
         require_all_reviewed: requireAllReviewed,
+        flatten,
       }),
     )
     return {

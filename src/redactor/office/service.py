@@ -724,6 +724,7 @@ def export_office(
     mode: str,
     *,
     unattended_accept_all: bool = False,
+    flatten: bool = False,
 ):
     """Dual-output export. Returns (redacted_proof_pdf, manifest_path, result)."""
     from redactor.pdf.locate import find_all_occurrences
@@ -951,6 +952,16 @@ def export_office(
             "Unattended accept-all export (CLI): every proposal was accepted "
             "without interactive review."
         )
+    flatten_page_hashes: list[str] = []
+    if flatten:
+        from redactor.pdf.render import flatten_to_images
+
+        flatten_page_hashes = flatten_to_images(out, out.with_suffix(".flat.pdf"))
+        out.with_suffix(".flat.pdf").replace(out)
+        notes.append(
+            "Flatten export: the PDF proof was rebuilt as 300 dpi pixels with "
+            "no text layer — nothing is selectable, searchable or copyable."
+        )
     manifest = build_manifest_for(
         state,
         out,
@@ -959,6 +970,8 @@ def export_office(
         mode,
         office_native_reread=True,
         unattended_accept_all=unattended_accept_all,
+        flatten=flatten,
+        flatten_page_hashes=flatten_page_hashes,
     )
     manifest = manifest.model_copy(
         update={"outputs": [f"censored.{kind}", "redacted.pdf"]}

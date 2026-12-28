@@ -30,6 +30,8 @@ export function ExportPanel() {
   const doExport = useStore((s) => s.doExport)
   const clearError = useStore((s) => s.clearError)
   const exportMode = useStore((s) => s.exportMode)
+  const flattenExport = useStore((s) => s.flattenExport)
+  const setFlattenExport = useStore((s) => s.setFlattenExport)
   const imageCount = useStore((s) => s.images.length)
   const picturesUseLabel = exportMode === 'replace' && hasImageContent(meta, imageCount, proposals)
 
@@ -145,6 +147,15 @@ export function ExportPanel() {
             {picturesUseLabel && <> Pictures and scanned pages use Label: a stand-in is never typed onto an image.</>}
           </p>
         )}
+
+        <label className="alias-toggle">
+          <input
+            type="checkbox"
+            checked={flattenExport}
+            onChange={(e) => setFlattenExport(e.target.checked)}
+          />
+          Flatten export: rebuild pages as pixels (no text layer — nothing selectable or copyable)
+        </label>
 
         <div className="export-readiness" aria-label="Export readiness">
           <p className="export-status" aria-live="polite">

@@ -88,7 +88,7 @@ def test_receipt_excludes_sensitive_audit_fields(review):
     assert set(receipt) == {
         "schema_version", "tool_version", "created_at", "output_sha256",
         "accepted_count", "rejected_count", "review_complete", "unattended_accept_all",
-        "extraction_safe", "scope", "verification",
+        "extraction_safe", "source_had_covered_text", "scope", "verification",
     }
     manifest = client.get(body["manifest_url"]).json()
     assert manifest["contains_sensitive_data"] is True

@@ -21,6 +21,20 @@ class DocumentResponse(BaseModel):
     exported: bool
 
 
+class LeakItem(BaseModel):
+    """One piece of text the x-ray scan found hidden under an opaque fill."""
+
+    page: int  # 0-based
+    text: str
+    bbox: tuple[float, float, float, float]
+
+
+class LeakResponse(BaseModel):
+    doc_id: str
+    source_had_covered_text: bool
+    leaks: list[LeakItem]
+
+
 class DetectRequest(BaseModel):
     # Counsel-facing level (preferred). Default standard = high precision.
     level: str | None = None  # "standard" | "thorough"
@@ -104,6 +118,10 @@ class ExportRequest(BaseModel):
     # (pseudonyms as real extractable text + legend.json)
     mode: str = "box"
     alias_labels: bool = False  # deprecated alias for mode="label"
+    # Rebuild every page as 300 dpi pixels with no text layer (nothing
+    # selectable, searchable or copyable). The receipt records the style and
+    # per-page pixel hashes.
+    flatten: bool = False
 
     def effective_mode(self) -> str:
         return "label" if self.alias_labels and self.mode == "box" else self.mode

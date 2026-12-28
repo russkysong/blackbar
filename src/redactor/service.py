@@ -907,6 +907,8 @@ def build_manifest_for(
     unattended_accept_all: bool = False,
     raster_pages: list[int] | None = None,
     embedded_image_ocr_pages: list[int] | None = None,
+    flatten: bool = False,
+    flatten_page_hashes: list[str] | None = None,
 ):
     """build_manifest + the replacement-mode fields shared by PDF and DOCX."""
     manifest = build_manifest(
@@ -928,6 +930,8 @@ def build_manifest_for(
     return manifest.model_copy(
         update={
             "replacement_mode": mode,
+            "flatten": flatten,
+            "flatten_page_hashes": list(flatten_page_hashes or []),
             "pseudonyms_used": vault_supplied if mode == "replace" else 0,
         }
     )
@@ -940,11 +944,13 @@ def export_document(
     mode: str = "box",
     require_all_reviewed: bool = False,
     unattended_accept_all: bool = False,
+    flatten: bool = False,
 ) -> tuple[Path, Path, VerificationResult]:
     """Serialize export with review edits and publish only a verified result.
 
     A failed re-export revokes the previous result and deletes partial output.
     Nested service writes use the store's reentrant document lock.
+    flatten=True rewrites the verified PDF as pixels (no text layer).
     """
     import json
 
@@ -961,7 +967,7 @@ def export_document(
                 raise ExportRefused("detection_running", "Detection is still running; review its results before export.")
             result = _export_document(
                 store, doc_id, acknowledge_scanned, mode,
-                require_all_reviewed, unattended_accept_all,
+                require_all_reviewed, unattended_accept_all, flatten=flatten,
             )
             manifest = Manifest.model_validate_json(result[1].read_text())
             store.receipt_json(doc_id).write_text(json.dumps(build_receipt(manifest), indent=2))
@@ -1150,6 +1156,7 @@ def _export_document(
     mode: str = "box",
     require_all_reviewed: bool = False,
     unattended_accept_all: bool = False,
+    flatten: bool = False,
 ) -> tuple[Path, Path, VerificationResult]:
     """Apply accepted redactions, verify, and write redacted.pdf + manifest.
 
@@ -1196,6 +1203,7 @@ def _export_document(
             state,
             mode,
             unattended_accept_all=unattended_accept_all,
+            flatten=flatten,
         )
 
     accepted_surfaces = [
@@ -1419,6 +1427,15 @@ def _export_document(
             leaks=result.leaks,
         )
 
+    flatten_page_hashes: list[str] = []
+    if flatten:
+        # Verified text layer is gone by design: rebuild every page as opaque
+        # pixels. Runs after verification because the check needs the text.
+        from redactor.pdf.render import flatten_to_images
+
+        flatten_page_hashes = flatten_to_images(out, out.with_suffix(".flat.pdf"))
+        out.with_suffix(".flat.pdf").replace(out)
+
     notes = list(state.detection.warnings)
     ocr_pages_1based = [s.page + 1 for s in state.meta.scanned_pages if s.ocr_used]
     un_ocrd_pages = [s.page + 1 for s in state.meta.scanned_pages if not s.ocr_used]
@@ -1453,6 +1470,11 @@ def _export_document(
             "Unattended accept-all export (CLI): every proposal was accepted "
             "without interactive review."
         )
+    if flatten:
+        notes.append(
+            "Flatten export: pages were rebuilt as 300 dpi pixels with no text "
+            "layer — nothing is selectable, searchable or copyable."
+        )
     manifest = build_manifest_for(
         state,
         out,
@@ -1463,6 +1485,8 @@ def _export_document(
         unattended_accept_all=unattended_accept_all,
         raster_pages=raster_pages,
         embedded_image_ocr_pages=embedded_image_ocr_pages,
+        flatten=flatten,
+        flatten_page_hashes=flatten_page_hashes,
     )
     if alias_map:
         manifest = manifest.model_copy(update={"alias_map": alias_map})

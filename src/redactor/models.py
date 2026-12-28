@@ -144,6 +144,11 @@ class DocumentMeta(BaseModel):
     # "pdf" | "docx". For docx, page data describes the LibreOffice source
     # proof (the review surface); sha256 is of the uploaded .docx itself.
     kind: str = "pdf"
+    # True when the uploaded source had text hidden under opaque fills (the
+    # x-ray leak scan: blackbar/pdf/bad_redactions.py). Reports only — it is
+    # not a refusal. Office sources carry no drawing-layer coverage, so they
+    # stay False.
+    source_had_covered_text: bool = False
 
 
 class Manifest(BaseModel):
@@ -166,6 +171,10 @@ class Manifest(BaseModel):
     # "box" | "label" | "replace". The replacement->original mapping is NOT
     # recorded here — it deanonymizes the export; see export/legend.json.
     replacement_mode: str = "box"
+    # Image-only export style: pages rebuilt as pixels with no text layer.
+    flatten: bool = False
+    # Per-page SHA-256 of the flattened page's pixel bytes (flatten only).
+    flatten_page_hashes: list[str] = Field(default_factory=list)
     pseudonyms_used: int = 0
     # Dual output record (docx): e.g. ["censored.docx", "redacted.pdf"]
     outputs: list[str] = Field(default_factory=list)
@@ -173,6 +182,9 @@ class Manifest(BaseModel):
     # Detection profile at export time (mode, models, optional detectors) —
     # no span text or PII.
     detection_profile: dict = Field(default_factory=dict)
+    # True when the SOURCE had text hidden under opaque fills (x-ray leak
+    # scan). A boolean fact about the upload, so it is receipt-safe.
+    source_had_covered_text: bool = False
     # Which independent extractors / OCR re-checks ran for the safety gate.
     verification: dict = Field(default_factory=dict)
     # True when no proposal remained in "proposed" at export.
