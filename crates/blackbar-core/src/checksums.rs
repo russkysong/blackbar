@@ -67,11 +67,12 @@ pub fn iban_ok(s: &str) -> bool {
     if b.len() != expected {
         return false;
     }
-    // Rearranged: v[4:] + v[:4]; numeric = base-36 value of each char; mod 97.
+    // Rearranged: v[4:] + v[:4]; each char's base-36 value written in decimal
+    // (a letter takes two digits); mod 97.
     let mut mod97: u64 = 0;
     for c in b[4..].iter().chain(b[..4].iter()) {
         let val = c.to_digit(36).unwrap() as u64;
-        mod97 = (mod97 * 36 + val) % 97;
+        mod97 = (mod97 * if val < 10 { 10 } else { 100 } + val) % 97;
     }
     mod97 == 1
 }
@@ -310,9 +311,8 @@ pub fn btc_ok(s: &str) -> bool {
         return false;
     }
     let mut raw = vec![0u8; 25];
-    let len = n.len();
     for (i, b) in n.iter().enumerate() {
-        raw[25 - len + i] = *b;
+        raw[24 - i] = *b; // n is little-endian
     }
     let (payload, checksum) = raw.split_at(21);
     use sha2::{Digest, Sha256};

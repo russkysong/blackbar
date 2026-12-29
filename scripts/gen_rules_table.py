@@ -22,7 +22,7 @@ def main():
     print("// The 71-rule pattern pack, ported 1:1 from src/redactor/detection/patterns.py.")
     print()
     print("use crate::categories::Category;")
-    print("use crate::patterns::Rule;")
+    print("use crate::patterns::{Rule, Validator};")
     print()
     print("pub static RULES: &[Rule] = &[")
     for b in blocks:

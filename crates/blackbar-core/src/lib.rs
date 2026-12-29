@@ -14,7 +14,13 @@
 
 pub mod categories;
 pub mod checksums;
+pub mod dates;
+pub mod patterns;
+pub mod precision;
+pub mod pytext;
+pub mod rules_table;
 pub mod spans;
 
 pub use categories::Category;
+pub use patterns::PatternDetector;
 pub use spans::TextSpan;

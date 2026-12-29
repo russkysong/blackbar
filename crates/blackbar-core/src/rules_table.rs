@@ -2,7 +2,7 @@
 // The 71-rule pattern pack, ported 1:1 from src/redactor/detection/patterns.py.
 
 use crate::categories::Category;
-use crate::patterns::Rule;
+use crate::patterns::{Rule, Validator};
 
 pub static RULES: &[Rule] = &[
     Rule {
