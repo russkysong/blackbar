@@ -46,6 +46,18 @@ writes `original.*`, `state.json`, proof/export artifacts, and `watchlist.json`
 as `0600` (same posture as the pseudonym vault). Older sessions created before
 this hardening may still be world-readable until re-saved or deleted.
 
+## Parser isolation
+
+Hostile input is parsed **in-process**: PyMuPDF for PDFs, LibreOffice
+(`soffice`) for Office documents, Tesseract for OCR, and spaCy/GLiNER for
+detection. A malformed or adversarial document can therefore affect the whole
+process — e.g. a pathological PDF can drive memory use, and a conversion crash
+takes the server down with it. This is accepted for a localhost single-user
+tool: the alternative is per-document child processes (isolated memory,
+restartable workers) with a conversion-time limit, which is the natural next
+step if a hostile-document incident ever shows up. Detection itself never runs
+in a child process; only parsing/conversion touches hostile bytes.
+
 ## Operational hygiene
 
 - Use **New** / DELETE session when finished with a matter  

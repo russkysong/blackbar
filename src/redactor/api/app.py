@@ -29,9 +29,11 @@ FRONTEND_DIST = Path(__file__).resolve().parents[3] / "frontend" / "dist"
 
 _CSP = (
     "default-src 'self'; "
-    # Vite/React dev bundles and inline style hooks need unsafe-inline until hashed assets.
-    "script-src 'self' 'unsafe-inline'; "
-    "style-src 'self' 'unsafe-inline'; "
+    # The built bundle is fully hashed (Vite): no inline <script> or <style>
+    # in dist/index.html, so unsafe-inline is not needed in production. React
+    # renders inline style attributes at runtime, which CSP does not gate.
+    "script-src 'self'; "
+    "style-src 'self'; "
     "img-src 'self' blob: data:; "
     "font-src 'self'; "
     "connect-src 'self'; "

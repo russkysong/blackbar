@@ -24,6 +24,7 @@ import_fitz_quietly()
 
 from redactor.api.app import FRONTEND_DIST, create_app  # noqa: E402
 from redactor.api.schemas import Address  # noqa: E402
+from redactor.batch import run_batch  # noqa: E402
 from redactor.config import get_settings  # noqa: E402
 from redactor.parts.installer import remove_leftovers  # noqa: E402
 from redactor.parts.status import all_parts  # noqa: E402
@@ -32,6 +33,41 @@ from redactor.startup import Startup, when_answering  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    activate()
+
+    if args.command == "doctor":
+        return _doctor()
+
+    if args.command == "serve":
+        settings = get_settings()
+        if not args.app_mode and not FRONTEND_DIST.is_dir():
+            print(
+                "frontend/dist not found — build the UI first:\n"
+                "  cd frontend && npm install && npm run build",
+                file=sys.stderr,
+            )
+            return 1
+        import uvicorn
+
+        try:
+            host, port, app_token, url = _serve_options(args, settings)
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        moved = args.port is None and not args.app_mode and port != settings.port
+        return _serve(uvicorn, host, port, app_token, url, args.open_browser, moved)
+
+    if args.command == "redact":
+        return _redact(args)
+    if args.command == "leaks":
+        return _leaks(args)
+    return _batch(args)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """The full argument parser, shared by `main` and `redactor batch`."""
     parser = argparse.ArgumentParser(
         prog="redactor",
         description="Blackbar: localhost document redaction for AI-safe sharing",
@@ -79,61 +115,7 @@ def main(argv: list[str] | None = None) -> int:
         "input",
         help="Input document path (PDF, DOC/DOCX, PPTX, XLSX, HTML, Markdown, or image)",
     )
-    redact.add_argument("-o", "--out", help="Output PDF path (default: <input>_redacted.pdf)")
-    redact.add_argument(
-        "--thorough",
-        action="store_true",
-        help="Thorough detection: standard layers plus GLiNER/Presidio when installed "
-        "(may flag more noise; default is standard/high-precision)",
-    )
-    redact.add_argument(
-        "--deep",
-        action="store_true",
-        help=argparse.SUPPRESS,  # deprecated alias for --thorough
-    )
-    redact.add_argument(
-        "--mode",
-        choices=["regex", "deterministic", "enhanced"],
-        default=None,
-        help="Force a detection mode (overrides --thorough; default: deterministic)",
-    )
-    redact.add_argument(
-        "--alias-labels",
-        action="store_true",
-        help='Draw stable labels ("Person 1") on redaction boxes and record the alias map in the manifest',
-    )
-    redact.add_argument(
-        "--replace",
-        action="store_true",
-        help="Replace redacted text with stable realistic pseudonyms (real extractable "
-        "text + substitution marker); writes a sensitive legend.json next to the output",
-    )
-    redact.add_argument(
-        "--acknowledge-scanned",
-        action="store_true",
-        help="Export even when scanned/image-only pages were found (their content is NOT redacted)",
-    )
-    redact.add_argument(
-        "--flatten",
-        action="store_true",
-        help="Rebuild each page as 300 dpi pixels with no text layer "
-        "(nothing selectable, searchable or copyable)",
-    )
-    redact.add_argument(
-        "--require-reviewed",
-        action="store_true",
-        help="Refuse export while any proposal is still unreviewed (PROPOSED) "
-        "instead of auto-accepting everything",
-    )
-    redact.add_argument(
-        "--policy",
-        metavar="POLICY.json",
-        default=None,
-        help="Named redaction policy: per-category strategies "
-        "(black, label, pseudonym, mask, hash) plus a hash salt. A policy "
-        "without a salt is given a random one, written back to the file so "
-        "later exports hash identically.",
-    )
+    _add_redact_arguments(redact)
 
     leaks = sub.add_parser(
         "leaks",
@@ -144,37 +126,110 @@ def main(argv: list[str] | None = None) -> int:
         help="File to scan (PDF, or an office source scanned via its proof)",
     )
 
-    args = parser.parse_args(argv)
-    activate()
-    settings = get_settings()
+    batch = sub.add_parser(
+        "batch",
+        help="Redact many files in ONE process (shared detection engine; faster "
+        "than running `redact` per file)",
+    )
+    batch.add_argument(
+        "inputs",
+        nargs="+",
+        help="Files or directories; directories expand to every supported file",
+    )
+    _add_redact_arguments(batch)
 
-    if args.command == "doctor":
-        return _doctor()
+    return parser
 
-    if args.command == "serve":
-        if not args.app_mode and not FRONTEND_DIST.is_dir():
-            print(
-                "frontend/dist not found — build the UI first:\n"
-                "  cd frontend && npm install && npm run build",
-                file=sys.stderr,
-            )
-            return 1
-        import uvicorn
 
-        try:
-            host, port, app_token, url = _serve_options(args, settings)
-        except ValueError as exc:
-            print(str(exc), file=sys.stderr)
-            return 1
-        moved = args.port is None and not args.app_mode and port != settings.port
-        return _serve(uvicorn, host, port, app_token, url, args.open_browser, moved)
+def _add_redact_arguments(sub_parser) -> None:
+    """The shared redaction options, used by both `redact` and `batch`."""
+    sub_parser.add_argument("-o", "--out", default=None,
+                            help="Output file (default: INPUT_stem_redacted.pdf)")
+    sub_parser.add_argument(
+        "--thorough",
+        action="store_true",
+        help="Use Thorough detection level (standard + Deep Scan) when the "
+        "environment supports it",
+    )
+    sub_parser.add_argument(
+        "--deep",
+        action="store_true",
+        help="Deprecated alias for --thorough (the old name)",
+    )
+    sub_parser.add_argument(
+        "--mode",
+        choices=["regex", "deterministic", "enhanced"],
+        default=None,
+        help="Detection engine mode: regex (patterns+structure only), "
+        "deterministic (standard + NER), enhanced (adds Deep Scan). "
+        "Overrides --thorough.",
+    )
+    sub_parser.add_argument(
+        "--alias-labels",
+        action="store_true",
+        help="Replace redacted text with stable role labels instead of boxes "
+        "(real extractable text, e.g. 'a PERSON', 'an ORG')",
+    )
+    sub_parser.add_argument(
+        "--replace",
+        action="store_true",
+        help="Replace redacted text with stable realistic pseudonyms (real extractable "
+        "text + substitution marker); writes a sensitive legend.json next to the output",
+    )
+    sub_parser.add_argument(
+        "--acknowledge-scanned",
+        action="store_true",
+        help="Export even when scanned/image-only pages were found (their content is NOT redacted)",
+    )
+    sub_parser.add_argument(
+        "--flatten",
+        action="store_true",
+        help="Rebuild each page as 300 dpi pixels with no text layer "
+        "(nothing selectable, searchable or copyable)",
+    )
+    sub_parser.add_argument(
+        "--require-reviewed",
+        action="store_true",
+        help="Refuse export while any proposal is still unreviewed (PROPOSED) "
+        "instead of auto-accepting everything",
+    )
+    sub_parser.add_argument(
+        "--policy",
+        metavar="POLICY.json",
+        default=None,
+        help="Named redaction policy: per-category strategies "
+        "(black, label, pseudonym, mask, hash) plus a hash salt. A policy "
+        "without a salt is given a random one, written back to the file so "
+        "later exports hash identically.",
+    )
 
-    if args.command == "redact":
-        return _redact(args)
-    if args.command == "leaks":
-        return _leaks(args)
 
-    return 1
+def _gather_inputs(inputs: list[str]) -> list[Path]:
+    """Expand CLI arguments into concrete files (directories walk sorted)."""
+    from redactor.office.registry import OFFICE_KINDS
+    from redactor.session.store import IMAGE_EXTS
+
+    supported = {".pdf", *("." + ext for ext in OFFICE_KINDS), *("." + ext for ext in IMAGE_EXTS)}
+    paths: list[Path] = []
+    for raw in inputs:
+        path = Path(raw)
+        if path.is_dir():
+            paths.extend(sorted(p for p in path.rglob("*")
+                                if p.is_file() and p.suffix.lower() in supported))
+        elif path.is_file():
+            paths.append(path)
+        else:
+            raise SystemExit(f"blackbar: not found: {raw}")
+    if not paths:
+        raise SystemExit("blackbar: no supported files to redact")
+    return paths
+
+
+def _batch(args) -> int:
+    """`redactor batch`: one process, one engine cache, many files."""
+    paths = _gather_inputs(args.inputs)
+    out_dir = Path(args.out).expanduser() if args.out else None
+    return run_batch(paths, out_dir, args)
 
 
 def _doctor() -> int:
