@@ -3,7 +3,7 @@
 Folds fullwidth digits/letters, dash variants, and typographic apostrophes to
 ASCII, strips zero-width and control invisibles, collapses OCR digit-spacing
 holes inside identifier runs, and remaps span offsets back to the source.
-Adapted from the MIT-licensed ``unicode_norm`` folding policy; kept
+Adapted from the ko-pii MIT ``unicode_norm`` folding policy; kept
 intentionally smaller — no Latin digit-homoglyph folding.
 """
 

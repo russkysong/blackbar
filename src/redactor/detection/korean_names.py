@@ -1,8 +1,14 @@
 """Compact Hangul↔Hanja / romanization helpers for Korean person linking.
 
-Surname and given-name maps are a trimmed subset of the MIT-licensed
-hanja map (Revised Romanization syllable decomposition); no runtime
-dependency on the source list.
+Surname and given-name maps follow the ko-pii MIT-licensed hanja map
+(Revised Romanization syllable decomposition); no runtime dependency on the
+source list. The surname map is extended to the full top-100 2015 Statistics
+Korea census set (including homophone Hanja variants — 정/丁, 유/劉, 유/兪,
+신/辛, 신/愼, 전/田, 임/任, 장/蔣, 강/康, 노/魯, 주/周, 방/房, 여/呂, 여/余,
+진/陳, 진/秦, 변/卞, 변/邊, 양/梁, 양/楊, 성/成), which is our own coverage
+call: ko-pii ships the top-45. Given-name chars are a trimmed subset of the
+ko-pii list plus a few added characters (順, 子, 姬, 祥, 良) for name-linking
+recall. ``NOTICE`` carries the ko-pii MIT attribution.
 """
 
 from __future__ import annotations
@@ -10,6 +16,7 @@ from __future__ import annotations
 import re
 
 _SURNAME_HANJA: dict[str, str] = {
+    # Top-45 from the ko-pii MIT hanja map (verbatim).
     "金": "김", "李": "이", "朴": "박", "崔": "최", "鄭": "정",
     "姜": "강", "趙": "조", "尹": "윤", "張": "장", "林": "임",
     "韓": "한", "吳": "오", "徐": "서", "申": "신", "權": "권",
@@ -18,6 +25,21 @@ _SURNAME_HANJA: dict[str, str] = {
     "裵": "배", "白": "백", "許": "허", "南": "남", "沈": "심",
     "盧": "노", "河": "하", "郭": "곽", "成": "성", "車": "차",
     "朱": "주", "禹": "우", "具": "구", "閔": "민",
+    # Ranks 46-100 of the 2015 Statistics Korea census, plus homophone
+    # Hanja variants (same Hangul surname, different Hanja — e.g. 정/丁,
+    # 유/劉, 유/兪, 신/辛, 신/愼, 전/田, 임/任, 장/蔣, 강/康, 노/魯, 주/周,
+    # 방/房, 여/呂, 여/余, 진/陳, 진/秦, 변/卞, 변/邊, 양/楊).
+    "兪": "유", "劉": "유", "丁": "정", "任": "임", "田": "전", "辛": "신",
+    "愼": "신", "羅": "나", "陳": "진", "秦": "진", "池": "지", "嚴": "엄",
+    "蔡": "채", "元": "원", "千": "천", "方": "방", "房": "방", "孔": "공",
+    "康": "강", "玄": "현", "咸": "함", "卞": "변", "邊": "변", "廉": "염",
+    "楊": "양", "呂": "여", "余": "여", "秋": "추", "魯": "노", "都": "도",
+    "蘇": "소", "石": "석", "宣": "선", "薛": "설", "馬": "마", "吉": "길",
+    "周": "주", "延": "연", "魏": "위", "表": "표", "明": "명", "奇": "기",
+    "潘": "반", "王": "왕", "琴": "금", "玉": "옥", "陸": "육", "印": "인",
+    "孟": "맹", "諸": "제", "牟": "모", "蔣": "장", "卓": "탁", "鞠": "국",
+    "魚": "어", "殷": "은", "片": "편",
+    # Compound surnames.
     "南宮": "남궁", "皇甫": "황보", "諸葛": "제갈", "司空": "사공",
     "鮮于": "선우", "獨孤": "독고",
 }
@@ -34,7 +56,7 @@ _GIVEN_HANJA: dict[str, str] = {
     "豪": "호", "皓": "호", "昊": "호", "浩": "호", "和": "화",
     "華": "화", "永": "영", "榮": "영", "眞": "진", "敬": "경",
     "慶": "경", "晶": "정", "順": "순", "子": "자", "姬": "희",
-    # Extra given-name chars from the MIT-licensed hanja source.
+    # Extra given-name chars from the ko-pii MIT hanja source.
     "鎬": "호", "杰": "걸", "燁": "엽", "翰": "한", "馨": "형",
     "弘": "홍", "兒": "아", "采": "채", "好": "호", "縞": "호",
     "梨": "리", "里": "리", "理": "리", "莉": "리", "蘭": "란",

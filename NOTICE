@@ -37,3 +37,44 @@ The Presidio MIT permission notice is reproduced here:
 
 No source code was copied from AGPL-licensed projects; those informed
 design comparison only.
+
+------------------------------------------------------------------------------
+ko-pii — Marker Inc. Korea — MIT License
+https://github.com/Marker-Inc-Korea/ko-pii
+------------------------------------------------------------------------------
+
+The Hangul↔Hanja name maps in
+src/redactor/detection/korean_names.py (surname and given-name tables)
+and the fullwidth/dash/apostrophe folding policy in
+src/redactor/detection/unicode_fold.py follow ko-pii's MIT-licensed
+hanja map and unicode_norm folding.
+
+The surname map is extended beyond ko-pii's top-45 set to the 2015
+Statistics Korea census top-100 plus homophone Hanja variants (정/丁,
+유/劉, 유/兪, 신/辛, 신/愼, 전/田, 임/任, 장/蔣, 강/康, 노/魯, 주/周,
+방/房, 여/呂, 여/余, 진/陳, 진/秦, 변/卞, 변/邊, 양/楊); those
+additions are our own coverage call, not copied data.
+
+The ko-pii MIT permission notice is reproduced here:
+
+    MIT License
+
+    Copyright (c) 2026 Marker Inc.
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the "Software"),
+    to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense,
+    and/or sell copies of the Software, and to permit persons to whom the
+    Software is furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+    FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+    DEALINGS IN THE SOFTWARE.

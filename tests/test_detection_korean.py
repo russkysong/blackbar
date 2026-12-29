@@ -929,6 +929,34 @@ def test_hanja_and_romanization_link_as_same_person():
     assert len(keys) == 1
 
 
+def test_expanded_census_surnames_link_as_same_person():
+    """Top-100 2015 Statistics Korea census surnames + homophone Hanja variants.
+
+    These are our own coverage additions beyond ko-pii's top-45; they must
+    link as the same person via Hanja↔Hangul romanization.
+    """
+    from redactor.detection.korean_names import hanja_to_hangul, person_canonical_key
+
+    # Homophone variants: same Hangul, different Hanja.
+    assert hanja_to_hangul("丁鎬") == "정호"
+    assert hanja_to_hangul("劉永") == "유영"
+    assert hanja_to_hangul("兪永") == "유영"
+    assert hanja_to_hangul("辛鎬") == "신호"
+    assert hanja_to_hangul("愼永") == "신영"
+    # New top-100 surnames (ranks 46-100 of the 2015 census).
+    assert hanja_to_hangul("田鎬") == "전호"
+    assert hanja_to_hangul("陳永") == "진영"
+    assert hanja_to_hangul("嚴鎬") == "엄호"
+    assert hanja_to_hangul("魯永") == "노영"
+    assert hanja_to_hangul("周永") == "주영"
+    # Compound surnames still work.
+    assert hanja_to_hangul("諸葛明") == "제갈명"
+    # Same-person linking across the expanded set.
+    assert person_canonical_key("丁鎬") == person_canonical_key("정호")
+    assert person_canonical_key("劉永") == person_canonical_key("유영")
+    assert person_canonical_key("兪永") == person_canonical_key("유영")
+
+
 def test_korean_person_context_covers_form_and_payee_labels():
     from redactor.detection.korean import has_korean_person_context
 

@@ -11,7 +11,7 @@ The classifier scans ±40 chars around each regex date hit for operative cues
 (contract-effective language) vs personal cues (date-of-birth). Personal cues
 take precedence (a DOB near "effective" language is still personal).
 
-Korean admin-date cues (시행일자, 감사기간, …) follow the MIT-licensed
+Korean admin-date cues (시행일자, 감사기간, …) follow the ko-pii MIT
 birth-date non-birth denylist policy: those dates are operative, not DOB.
 """
 
