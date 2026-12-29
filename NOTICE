@@ -35,9 +35,6 @@ The Presidio MIT permission notice is reproduced here:
     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
     DEALINGS IN THE SOFTWARE.
 
-No source code was copied from AGPL-licensed projects; those informed
-design comparison only.
-
 ------------------------------------------------------------------------------
 ko-pii — Marker Inc. Korea — MIT License
 https://github.com/Marker-Inc-Korea/ko-pii
@@ -78,3 +75,6 @@ The ko-pii MIT permission notice is reproduced here:
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
     DEALINGS IN THE SOFTWARE.
+
+No source code was copied from AGPL-licensed projects; those informed
+design comparison only.
