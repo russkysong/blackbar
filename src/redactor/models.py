@@ -176,6 +176,12 @@ class Manifest(BaseModel):
     # "box" | "label" | "replace". The replacement->original mapping is NOT
     # recorded here — it deanonymizes the export; see export/legend.json.
     replacement_mode: str = "box"
+    # Named policy driving the export, when one was given: name, per-category
+    # strategies and the default (strategies dict is receipt-safe — no PII).
+    policy: dict = Field(default_factory=dict)
+    # proposal id -> original for masked proposals: the page keeps only the
+    # tail display, the full original lives here (sensitive, like alias_map).
+    masked_originals: dict[str, str] = Field(default_factory=dict)
     # Image-only export style: pages rebuilt as pixels with no text layer.
     flatten: bool = False
     # Per-page SHA-256 of the flattened page's pixel bytes (flatten only).

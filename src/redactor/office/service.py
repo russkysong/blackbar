@@ -380,18 +380,29 @@ def _accepted_with_spans(state: DocumentState) -> list[Proposal]:
     ]
 
 
-def _replacement_text_map(state: DocumentState, mode: str) -> dict[str, str]:
-    """proposal id -> replacement text written into the office file for `mode`."""
+def _replacement_text_map(state: DocumentState, mode: str, policy=None) -> dict[str, str]:
+    """proposal id -> replacement text written into the office file for `mode`.
+
+    A policy overrides the per-category rendering: mask keeps the value's tail
+    display, hash draws the salted SHA-256 prefix. Pseudonym spans still defer
+    to the vault in Replace style.
+    """
+    from redactor.policies import policy_replacements
     from redactor.service import build_alias_map, build_replacement_map, get_vault
 
     accepted = _accepted_with_spans(state)
+    base: dict[str, str]
     if mode == "label":
         alias_map = build_alias_map(state)
-        return {p.id: f"[{alias_map.get(p.span.text, 'Redacted')}]" for p in accepted}
-    if mode == "replace":
+        base = {p.id: f"[{alias_map.get(p.span.text, 'Redacted')}]" for p in accepted}
+    elif mode == "replace":
         rmap = build_replacement_map(state, get_vault())
-        return {p.id: rmap[p.id] for p in accepted if rmap.get(p.id)}
-    return {p.id: "[REDACTED]" for p in accepted}
+        base = {p.id: rmap[p.id] for p in accepted if rmap.get(p.id)}
+    else:
+        base = {p.id: "[REDACTED]" for p in accepted}
+    if policy is not None:
+        base.update(policy_replacements(state.proposals, policy))
+    return base
 
 
 def _casefold_index(text: str) -> tuple[str, list[int]]:
@@ -495,7 +506,7 @@ def _surfaces_named_in_leaks(leaks: list[str], surfaces: list[str]) -> list[str]
 
 def _render_censored(
     store: SessionStore, doc_id: str, state: DocumentState, mode: str, kind: str, out: Path,
-    *, all_occurrences: bool = False,
+    *, all_occurrences: bool = False, policy=None,
 ) -> tuple[dict[str, str], dict, dict]:
     """Write the censored office file: text-layer edits applied to runs/cells,
     embedded-image regions painted black. Returns (text_map, hardening, info)
@@ -506,7 +517,7 @@ def _render_censored(
 
     fmt = get_format(kind)
     _, doc_len, image_index = office_text_and_images(store, doc_id, kind)
-    text_map = _replacement_text_map(state, mode)
+    text_map = _replacement_text_map(state, mode, policy=policy)
     accepted = _accepted_with_spans(state)
     # A span lands wholly in the document layer or wholly in the image layer
     # (they are separated by "\f", which detection never crosses).
@@ -725,6 +736,7 @@ def export_office(
     *,
     unattended_accept_all: bool = False,
     flatten: bool = False,
+    policy=None,
 ):
     """Dual-output export. Returns (redacted_proof_pdf, manifest_path, result)."""
     from redactor.pdf.locate import find_all_occurrences
@@ -739,6 +751,7 @@ def export_office(
     censored = store.censored_office(doc_id, kind)
     text_map, hardening, info = _render_censored(
         store, doc_id, state, mode, kind, censored, all_occurrences=unattended_accept_all,
+        policy=policy,
     )
     out = store.redacted_pdf(doc_id)
     # LibreOffice can generate bookmarks and links carrying source text.
@@ -962,6 +975,16 @@ def export_office(
             "Flatten export: the PDF proof was rebuilt as 300 dpi pixels with "
             "no text layer — nothing is selectable, searchable or copyable."
         )
+    masked_originals_map: dict[str, str] = {}
+    if policy is not None:
+        from redactor.policies import masked_originals as _masked_originals
+
+        masked_originals_map = _masked_originals(state.proposals, policy)
+        if masked_originals_map:
+            notes.append(
+                "Policy export: masked values keep only their last 4 characters "
+                "on the page; the originals are recorded in this manifest only."
+            )
     manifest = build_manifest_for(
         state,
         out,
@@ -972,6 +995,8 @@ def export_office(
         unattended_accept_all=unattended_accept_all,
         flatten=flatten,
         flatten_page_hashes=flatten_page_hashes,
+        policy=policy,
+        masked_originals=masked_originals_map,
     )
     manifest = manifest.model_copy(
         update={"outputs": [f"censored.{kind}", "redacted.pdf"]}

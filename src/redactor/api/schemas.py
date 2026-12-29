@@ -122,6 +122,10 @@ class ExportRequest(BaseModel):
     # selectable, searchable or copyable). The receipt records the style and
     # per-page pixel hashes.
     flatten: bool = False
+    # Named policy file (policies_dir/<name>.json): per-category strategies
+    # black/label/pseudonym/mask/hash plus a hash salt. Overrides the per-
+    # category rendering on top of mode.
+    policy: str | None = None
 
     def effective_mode(self) -> str:
         return "label" if self.alias_labels and self.mode == "box" else self.mode
@@ -130,6 +134,7 @@ class ExportRequest(BaseModel):
 class PreviewRequest(BaseModel):
     mode: str = "box"
     alias_labels: bool = False  # deprecated alias for mode="label"
+    policy: str | None = None  # named policy file, same as ExportRequest
 
     def effective_mode(self) -> str:
         return "label" if self.alias_labels and self.mode == "box" else self.mode

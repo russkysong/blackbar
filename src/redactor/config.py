@@ -65,6 +65,11 @@ class Settings(BaseSettings):
     # fake everywhere on this machine).
     pseudonyms_path: Path = Path.home() / ".config" / "blackbar" / "pseudonyms.json"
 
+    # Named redaction policies: one JSON file per policy (strategies per
+    # category + a hash salt). Machine-global like the vault, so an export
+    # from any session resolves the same policy by name.
+    policies_dir: Path = Path.home() / ".config" / "blackbar" / "policies"
+
     # PDF proof chain. dxpdf first for DOCX (no LibreOffice.app). LibreOffice
     # remains for PPTX/XLSX layout and .doc/.hwp. HWPX draws through dxpdf. HTML/TeX engines then
     # native text. Word is omitted: AppleScript timed out on macOS.

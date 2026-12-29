@@ -49,11 +49,11 @@ when a client wants certainty over fidelity; keep the existing removal path as
 default. Fail closed if any page fails to render. Receipt records the style and a
 per-page pixel hash.
 
-### P2 — named redaction policies and masks (from phileas / pdf-redactor)
-- Per-matter policy file (JSON) selecting categories and a strategy per category:
-  `black`, `label`, `pseudonym` (exists) + `mask` (keep last 4 of account/phone)
-  and `hash` (salted, for cross-document linkage). Import/export in the UI.
-- `mask` needs a display label in the manifest; keep original in manifest only.
+### P2 — named redaction policies and masks (from phileas / pdf-redactor) — DONE, see "Done in this pass"
+- ~~Per-matter policy file (JSON) selecting categories and a strategy per category~~
+- ~~`mask` display label in the manifest; original kept in manifest only~~
+- Still open: policy import/export in the UI (CLI + API land first; the UI can
+  drop in a policy picker later).
 
 ### P2 — batch mode + shared watchlist (from RedactionEverything)
 Run detection over N files with the same watchlist/policy, review queue across
@@ -95,3 +95,12 @@ run conversion in a child process with resource limits. Not a rewrite.
   rule is below the 0.70 recall floor. Attribution via `TextSpan.rule_id`
   stamped by the regex engine; entries may pin `category`. Shipped at
   recall/precision 1.000; tests in `tests/test_pattern_benchmark.py`.
+- Named redaction policies (P2): `src/redactor/policies.py` — per-category
+  strategies (`black`, `label`, `pseudonym`, `mask`, `hash`) in one JSON file.
+  `mask` draws a tail display ("•••••-4301") with the original recorded in the
+  sensitive manifest only (`masked_originals`); `hash` draws a salted SHA-256
+  prefix for cross-document linkage, salt minted once and written back to the
+  file (`ensure_salt`). Reachable via `redact --policy POLICY.json` and an API
+  `policy: "<name>"` field resolved against `settings.policies_dir`
+  (`~/.config/blackbar/policies`). Manifest records `policy` + `masked_originals`
+  (receipt-safe allowlist unchanged). Tests in `tests/test_policies.py`.

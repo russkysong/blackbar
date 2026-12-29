@@ -549,13 +549,26 @@ def style_labels(request: Request, doc_id: str, mode: str = "box") -> StyleLabel
     return StyleLabelsResponse(mode=mode, labels=labels)
 
 
+def _policy_for(body) -> object | None:
+    """Resolve the request's policy name to a loaded Policy, or None."""
+    name = getattr(body, "policy", None)
+    if not name:
+        return None
+    from redactor.policies import ensure_salt, load_policy
+
+    path = get_settings().policies_dir / f"{name}.json"
+    if not path.is_file():
+        raise HTTPException(422, f"unknown policy {name!r}")
+    return ensure_salt(load_policy(path))
+
+
 @router.post("/documents/{doc_id}/preview")
 def make_preview(request: Request, doc_id: str, body: PreviewRequest | None = None) -> dict:
     store = _store(request)
     _state_or_404(store, doc_id)
     mode = body.effective_mode() if body else "box"
     try:
-        service.build_preview(store, doc_id, mode=mode)
+        service.build_preview(store, doc_id, mode=mode, policy=_policy_for(body))
     except service.ExportRefused as exc:
         from redactor.api.errors import http_error
 
@@ -632,6 +645,7 @@ def export(request: Request, doc_id: str, body: ExportRequest | None = None) -> 
             mode=mode,
             require_all_reviewed=bool(body and body.require_all_reviewed),
             flatten=bool(body and body.flatten),
+            policy=_policy_for(body),
         )
     except service.ExportRefused as exc:
         from redactor.api.errors import http_error

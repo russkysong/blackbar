@@ -812,7 +812,7 @@ def _replacement_items(
 
 
 def _render(
-    state: DocumentState, mode: str, src: Path, out: Path
+    state: DocumentState, mode: str, src: Path, out: Path, policy=None
 ) -> tuple[dict[str, str], list[str], dict[str, str | None]]:
     """Write the redacted/replaced PDF for the given mode.
 
@@ -820,12 +820,25 @@ def _render(
     applicable. Raises ExportRefused("no_redactions") when nothing is accepted.
     Whole-page redactions first swap the page for a blank one. In Replace
     style, image content (scans, whole images, whole pages) is drawn as Label.
+
+    A policy overrides the box/label rendering per category: pseudonym spans
+    draw the vault stand-in, mask spans draw the tail display, hash spans draw
+    the salted prefix.
     """
     import fitz
     import tempfile
 
     if not any(p.status is ProposalStatus.ACCEPTED and p.boxes for p in state.proposals):
         raise ExportRefused("no_redactions", "No accepted redactions to apply.")
+    from redactor.policies import policy_replacements
+
+    # Policy text first; a per-proposal replacement override still wins.
+    policy_texts = policy_replacements(state.proposals, policy) if policy else {}
+    for p in state.proposals:
+        text = policy_texts.get(p.id)
+        if text is not None and p.status is ProposalStatus.ACCEPTED and not p.replacement:
+            p.replacement = text
+
     with tempfile.TemporaryDirectory(prefix="blackbar-render-", dir=out.parent) as tmp:
         wiped = wiped_pages(state)
         if wiped:
@@ -834,8 +847,14 @@ def _render(
             wiped_src = Path(tmp) / "wiped.pdf"
             wipe_pages(src, wiped, wiped_src)
             src = wiped_src
-        if mode == "replace":
+        if mode == "replace" or policy_texts:
             replacement_map = image_free_replacement_map(state)
+            # The policy's drawn text (mask tail / hash prefix) overrides the
+            # vault stand-in; only proposals without a user override.
+            for pid, text in policy_texts.items():
+                p = next((q for q in state.proposals if q.id == pid), None)
+                if p is not None and p.status is ProposalStatus.ACCEPTED and not p.replacement:
+                    replacement_map[pid] = text
             items = _replacement_items(state, replacement_map)
             images = image_layer_ids(state)
             alias_map: dict[str, str] = {}
@@ -885,13 +904,13 @@ def image_alias_map(state: DocumentState, *, doc=None) -> dict[str, str]:
     return {text: label for text, label in build_alias_map(state, doc=doc).items() if text in surfaces}
 
 
-def build_preview(store: SessionStore, doc_id: str, mode: str = "box") -> Path:
+def build_preview(store: SessionStore, doc_id: str, mode: str = "box", policy=None) -> Path:
     state = store.load(doc_id)
     if state.meta.kind in OFFICE_KINDS:
         from redactor.office.service import build_office_preview
 
         return build_office_preview(store, doc_id, mode, state.meta.kind)
-    _render(state, mode, store.original_pdf(doc_id), store.preview_pdf(doc_id))
+    _render(state, mode, store.original_pdf(doc_id), store.preview_pdf(doc_id), policy=policy)
     return store.preview_pdf(doc_id)
 
 
@@ -909,6 +928,8 @@ def build_manifest_for(
     embedded_image_ocr_pages: list[int] | None = None,
     flatten: bool = False,
     flatten_page_hashes: list[str] | None = None,
+    policy=None,
+    masked_originals: dict[str, str] | None = None,
 ):
     """build_manifest + the replacement-mode fields shared by PDF and DOCX."""
     manifest = build_manifest(
@@ -927,14 +948,20 @@ def build_manifest_for(
         for p in state.proposals
         if p.status is ProposalStatus.ACCEPTED and p.span and not p.replacement
     )
-    return manifest.model_copy(
-        update={
-            "replacement_mode": mode,
-            "flatten": flatten,
-            "flatten_page_hashes": list(flatten_page_hashes or []),
-            "pseudonyms_used": vault_supplied if mode == "replace" else 0,
+    update: dict = {
+        "replacement_mode": mode,
+        "flatten": flatten,
+        "flatten_page_hashes": list(flatten_page_hashes or []),
+        "pseudonyms_used": vault_supplied if mode == "replace" else 0,
+    }
+    if policy is not None:
+        update["policy"] = {
+            "strategies": dict(policy.strategies),
+            "default": policy.default,
         }
-    )
+    if masked_originals:
+        update["masked_originals"] = dict(masked_originals)
+    return manifest.model_copy(update=update)
 
 
 def export_document(
@@ -945,6 +972,7 @@ def export_document(
     require_all_reviewed: bool = False,
     unattended_accept_all: bool = False,
     flatten: bool = False,
+    policy=None,
 ) -> tuple[Path, Path, VerificationResult]:
     """Serialize export with review edits and publish only a verified result.
 
@@ -968,6 +996,7 @@ def export_document(
             result = _export_document(
                 store, doc_id, acknowledge_scanned, mode,
                 require_all_reviewed, unattended_accept_all, flatten=flatten,
+                policy=policy,
             )
             manifest = Manifest.model_validate_json(result[1].read_text())
             store.receipt_json(doc_id).write_text(json.dumps(build_receipt(manifest), indent=2))
@@ -1157,6 +1186,7 @@ def _export_document(
     require_all_reviewed: bool = False,
     unattended_accept_all: bool = False,
     flatten: bool = False,
+    policy=None,
 ) -> tuple[Path, Path, VerificationResult]:
     """Apply accepted redactions, verify, and write redacted.pdf + manifest.
 
@@ -1165,7 +1195,8 @@ def _export_document(
     mode="label" draws stable alias labels and records the alias map in the
     manifest; mode="replace" substitutes pseudonyms as real extractable text
     and writes the sensitive original->fake legend to a separate legend.json
-    (never the manifest).
+    (never the manifest). A policy (redactor.policies.Policy) overrides the
+    per-category rendering on top of the mode.
     """
     state = store.load(doc_id)
 
@@ -1204,6 +1235,7 @@ def _export_document(
             mode,
             unattended_accept_all=unattended_accept_all,
             flatten=flatten,
+            policy=policy,
         )
 
     accepted_surfaces = [
@@ -1230,7 +1262,7 @@ def _export_document(
     store.export_dir(doc_id).mkdir(parents=True, exist_ok=True)
     out = store.redacted_pdf(doc_id)
     alias_map, inserted, replacement_map = _render(
-        state, mode, store.original_pdf(doc_id), out
+        state, mode, store.original_pdf(doc_id), out, policy=policy
     )
 
     accepted_counts: dict[str, int] = {}
@@ -1475,6 +1507,27 @@ def _export_document(
             "Flatten export: pages were rebuilt as 300 dpi pixels with no text "
             "layer — nothing is selectable, searchable or copyable."
         )
+    masked_originals_map: dict[str, str] = {}
+    if policy is not None:
+        from redactor.policies import masked_originals as _masked_originals
+
+        masked_originals_map = _masked_originals(state.proposals, policy)
+        if masked_originals_map:
+            notes.append(
+                "Policy export: masked values keep only their last 4 characters "
+                "on the page; the originals are recorded in this manifest only."
+            )
+        hashed = sum(
+            1 for p in state.proposals
+            if p.status is ProposalStatus.ACCEPTED and p.span is not None
+            and policy.strategy_for(p.span.category) == "hash"
+        )
+        if hashed:
+            notes.append(
+                f"Policy export: {hashed} hashed value(s) drawn as salted SHA-256 "
+                "prefixes — the same original links across documents, nothing "
+                "original is exposed."
+            )
     manifest = build_manifest_for(
         state,
         out,
@@ -1487,6 +1540,8 @@ def _export_document(
         embedded_image_ocr_pages=embedded_image_ocr_pages,
         flatten=flatten,
         flatten_page_hashes=flatten_page_hashes,
+        policy=policy,
+        masked_originals=masked_originals_map,
     )
     if alias_map:
         manifest = manifest.model_copy(update={"alias_map": alias_map})

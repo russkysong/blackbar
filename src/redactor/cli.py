@@ -8,6 +8,7 @@ experiment; the review UI remains the intended workflow for real redactions.
 from __future__ import annotations
 
 import argparse
+import json
 import secrets
 import socket
 import sys
@@ -123,6 +124,15 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Refuse export while any proposal is still unreviewed (PROPOSED) "
         "instead of auto-accepting everything",
+    )
+    redact.add_argument(
+        "--policy",
+        metavar="POLICY.json",
+        default=None,
+        help="Named redaction policy: per-category strategies "
+        "(black, label, pseudonym, mask, hash) plus a hash salt. A policy "
+        "without a salt is given a random one, written back to the file so "
+        "later exports hash identically.",
     )
 
     leaks = sub.add_parser(
@@ -587,6 +597,22 @@ def _redact(args) -> int:
         print(f"proposals accepted: {len(state.proposals)}")
 
         export_mode = "replace" if args.replace else ("label" if args.alias_labels else "box")
+        policy = None
+        policy_path = getattr(args, "policy", None)
+        if policy_path:
+            from redactor.policies import ensure_salt, load_policy
+
+            policy = ensure_salt(load_policy(Path(policy_path)))
+            if not policy.salt:
+                # ensure_salt always mints, so this is belt-and-braces; keep
+                # the salt in the file so later exports hash identically.
+                Path(policy_path).write_text(
+                    json.dumps(policy.model_dump(), indent=2) + "\n"
+                )
+            named = ", ".join(
+                f"{cat} -> {strategy}" for cat, strategy in sorted(policy.strategies.items())
+            ) or "(none named)"
+            print(f"policy: {policy_path} ({named}; default -> {policy.default})")
         try:
             while True:
                 try:
@@ -597,6 +623,7 @@ def _redact(args) -> int:
                         mode=export_mode,
                         unattended_accept_all=True,
                         flatten=args.flatten,
+                        policy=policy,
                     )
                     break
                 except ExportRefused as exc:
