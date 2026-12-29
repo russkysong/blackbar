@@ -77,7 +77,7 @@ _ORG_SUFFIX = (
 # Suffix words too common to anchor a match alone ("Master Services") — they
 # only count with 2+ preceding capitalized tokens, and for classifying an
 # already-found party span as org rather than person.
-_ORG_WEAK_SUFFIX = r"Trust|Bank|Services|Center|Centre|Foundation|Association"
+_ORG_WEAK_SUFFIX = r"Trust|Bank|Services|Center|Centre|Foundation|Association|Fund"
 
 # Org token: capitalized word (digits/&/'-/hyphen allowed inside) or a bare "&".
 # No "." — a trailing period ends a sentence/heading ("Engagement.", "Compensation.")
@@ -277,8 +277,16 @@ def _korean_given_name_ok(s: str) -> bool:
 
 
 def _korean_two_syllables(word: str) -> bool:
-    """"Minsoo", "Soogyeong", "Youngjae": a given name of two romanized syllables."""
-    return bool(_KO_TWO_SYLLABLES.fullmatch(word.lower()))
+    """"Minsoo", "Soogyeong", "Youngjae": a given name of two romanized syllables.
+    Passports and romanized lists also write the second syllable hyphenated
+    ("Ji-woo"), which is the same two syllables."""
+    word = word.lower()
+    if word.count("-") == 1:
+        first, second = word.split("-")
+        if first in _EN_HYPHEN_PREFIXES:  # "Re-run" reads as an English word
+            return False
+        return bool(_KO_SYLLABLE.fullmatch(first)) and bool(_KO_SYLLABLE.fullmatch(second))
+    return bool(_KO_TWO_SYLLABLES.fullmatch(word))
 
 
 # Romanized place and brand words that also split into two syllables.
@@ -359,7 +367,7 @@ _RULES: list[_Rule] = [
           Category.PHONE, confidence=0.9),
     _rule("financial.labeled-amount",
           rf"(?i:amount|value|fee|total|salary|price|sum|cost|budget|revenue|payment|"
-          rf"compensation)[ \t]*[:\-][ \t]*(\$?\d[\d,]*(?:\.\d{{2}})?)(?![ \t]*-)", Category.AMOUNT),
+          rf"compensation)[ \t]*[:\-][ \t]*(\$?\d[\d,]*(?:\.\d+)?)(?![ \t]*-)", Category.AMOUNT),
     _rule("identifiers.labeled-code", rf"\b({_ID_LABEL}{_WS}+{_ID_CODE})\b", Category.ID),
     _rule("identifiers.bare-prefix-code", r"\b([A-Z]{2,}-\d{2,}(?:-[A-Z0-9]+)*)\b", Category.ID, confidence=0.8),
     # Matter-identifying legal citations (a docket/case/matter number identifies
@@ -431,15 +439,16 @@ _RULES: list[_Rule] = [
     # filings ("Kim, Minsoo"). The comma kept the given name out of every
     # other rule, so only the surname was redacted.
     _rule("entities.korean-comma-name",
-          # The given name may keep an inner capital: "Lee, YoungJae".
-          rf"\b((?:{_KO_ROMAN_SURNAME}),[ \t]+[A-Z][a-z]{{1,6}}(?:[A-Z]?[a-z]{{1,6}})?)\b",
+          # The given name may keep an inner capital: "Lee, YoungJae", and a
+          # hyphenated second syllable: "Park, Ji-woo".
+          rf"\b((?:{_KO_ROMAN_SURNAME}),[ \t]+[A-Z][a-z]{{1,6}}(?:[A-Z]?[a-z]{{1,6}})?(?:-[a-z]{{2,5}})?)\b",
           Category.PERSON, confidence=0.9,
           validator=lambda t: _korean_two_syllables(t.split()[-1]) and t.split()[-1].lower() not in _KO_PLACE_WORDS),
     # After a person label the surname need not be on the romanized list:
     # "CEO: Yuri, Inbum", "Party A: [Lee, YoungJae]".
     _rule("entities.labeled-comma-name",
           rf"(?i:CEO|Name|By|Party[ \t]+[AB]|Representative(?:[ \t]+Director)?|Lender|Borrower)[ \t]*:[ \t]*\[?"
-          rf"([A-Z][a-z]{{1,10}},[ \t]+[A-Z][a-z]{{1,6}}(?:[A-Z]?[a-z]{{1,6}})?)\]?(?![A-Za-z])",
+          rf"([A-Z][a-z]{{1,10}},[ \t]+[A-Z][a-z]{{1,6}}(?:[A-Z]?[a-z]{{1,6}})?(?:-[a-z]{{2,5}})?)\]?(?![A-Za-z])",
           Category.PERSON, confidence=0.85,
           validator=lambda t: _korean_two_syllables(t.split()[-1]) and t.split()[-1].lower() not in _KO_PLACE_WORDS),
     # The same cell flattened by OCR onto one line after its label:
@@ -462,7 +471,9 @@ _RULES: list[_Rule] = [
           # Signature blocks and passports write it in capitals ("PARK SEO-JUN").
           rf"|(?:{_KO_ROMAN_SURNAME.upper()}){_WS}[A-Z]{{2,6}}-[A-Z]{{2,5}})\b",
           Category.PERSON, confidence=0.9, validator=_korean_given_name_ok),
-    _rule("entities.honorific-name", rf"\b(?:Mr|Mrs|Ms|Dr|Prof)\.?{_WS}+({_NAME})", Category.PERSON),
+    # A one-letter initial may stand for the given name: "Mr. K. Osei".
+    _rule("entities.honorific-name",
+          rf"\b(?:Mr|Mrs|Ms|Dr|Prof)\.?{_WS}+((?:[A-Z]\.[ \t]+)?{_NAME})", Category.PERSON),
     # Labeled name: cue + separator, may wrap after the separator
     # ("Name:\nHenrietta Boateng", "Authorized Signatory: John Smith").
     _rule("entities.labeled-name",
@@ -1317,6 +1328,7 @@ class PatternDetector:
                         category=category,
                         confidence=rule.confidence,
                         sources=[Source.REGEX],
+                        rule_id=rule.id,
                     )
                 )
         out = _columnar_addresses(text, out)

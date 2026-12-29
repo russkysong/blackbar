@@ -1,0 +1,754 @@
+{
+  "_comment": "Annotated pattern pack for the coverage benchmark (P2: pattern coverage benchmark). kind=hit: the rule must fire on this value. kind=negative: a look-alike the rule must NOT fire on. One entry per line of pack text. 'category' is optional — when set, scoring also counts spans of that category, which separates sibling rules that fire on the same text (SSN vs labeled SSN). Values were checksum-verified (IBAN mod-97, Luhn, SSN/ITIN ranges, BRIN digit sums) before landing here.",
+  "entries": [
+    {
+      "rule_id": "identifiers.email",
+      "value": "k.osei@farrowdx.example",
+      "category": "email",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.email",
+      "value": "maria.torres+contracts@acme-corp.co.uk",
+      "category": "email",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.email",
+      "value": "not-an-email",
+      "category": "email",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.email",
+      "value": "@nodomain.example",
+      "category": "email",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.phone",
+      "value": "(415) 555-0121",
+      "category": "phone",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.phone",
+      "value": "555-013-0199",
+      "category": "phone",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.phone",
+      "value": "2024-09-15 14:00",
+      "category": "phone",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.phone-labeled-local",
+      "value": "Tel: 555-1234",
+      "category": "phone",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.phone",
+      "value": "555-123-4567",
+      "category": "phone",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.phone-labeled-local",
+      "value": "ZIP 40217 section 555-1234",
+      "category": "phone",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.phone-intl",
+      "value": "+49 30 901820",
+      "category": "phone",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.phone-intl",
+      "value": "+44 20 7946 0958",
+      "category": "phone",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.ssn-formatted",
+      "value": "123-45-6789",
+      "category": "ssn",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.ssn-formatted",
+      "value": "001-01-0001",
+      "category": "ssn",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.ssn-formatted",
+      "value": "000-12-3456",
+      "category": "ssn",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.ssn-labeled",
+      "value": "SSN: 123456789",
+      "category": "ssn",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.ssn-labeled",
+      "value": "Social Security Number 123456789",
+      "category": "ssn",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.itin",
+      "value": "943-81-2345",
+      "category": "ssn",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.itin",
+      "value": "123-45-6789",
+      "category": "ssn",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.credit-card",
+      "value": "4111 1111 1111 1111",
+      "category": "credit_card",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.credit-card",
+      "value": "5500 0000 0000 0004",
+      "category": "credit_card",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.credit-card",
+      "value": "4111 1111 1111 1112",
+      "category": "credit_card",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.credit-card",
+      "value": "2200 0000 0000 0004",
+      "category": "credit_card",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.iban",
+      "value": "GB29 NWBK 6016 1331 9268 19",
+      "category": "bank",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.iban",
+      "value": "DE89370400440532013000",
+      "category": "bank",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.iban",
+      "value": "GB80 NWBK 6016 1331 9268 19",
+      "category": "bank",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.aba-routing",
+      "value": "ABA routing number 021000021",
+      "category": "bank",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.aba-routing",
+      "value": "routing no. 121000248",
+      "category": "bank",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.account-number",
+      "value": "account no. 267-910020-12345",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.account-number",
+      "value": "Account Number: 267-910020-12345",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.account-number",
+      "value": "account no. 12345",
+      "category": "id",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.bank-name-account",
+      "value": "Shinhan Bank 900-305-2234561",
+      "category": "bank",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.account-number",
+      "value": "KEB Hana Bank, account no. 267-910020-12345",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.sort-code",
+      "value": "sort code 40-12-34",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.kr-resident-id",
+      "value": "900305-2234561",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.kr-labeled-resident-id",
+      "value": "Resident Registration No. 850101-9234567",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.company-number",
+      "value": "company registration no. 9876543",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.company-number",
+      "value": "Business Registration Number 220-81-62856",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.labeled-code",
+      "value": "Matter No. PCR-2024-117",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.labeled-code",
+      "value": "Invoice Number INV-7781-3",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.labeled-code",
+      "value": "Lease No. 2024-AB",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.labeled-code",
+      "value": "Section 2024-AB",
+      "category": "id",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.bare-prefix-code",
+      "value": "PCR-2024-117",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.bare-prefix-code",
+      "value": "PO-44",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.bare-prefix-code",
+      "value": "ABC 123",
+      "category": "id",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.personal-id-no",
+      "value": "I.D. No. 014552855",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.personal-id-no",
+      "value": "Teudat Zehut No. 317735521",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.uk-nino",
+      "value": "National Insurance No. QQ 12 34 56 C",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.uk-nino",
+      "value": "NINO AB 12 34 56 D",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.us-mbi",
+      "value": "Medicare ID 1EG4-TE5-MK73",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.ein",
+      "value": "EIN: 12-3456789",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.ein",
+      "value": "Employer Identification Number 98-7654321",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.bic",
+      "value": "BIC DEUTDEFF",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.bic",
+      "value": "SWIFT code NHBADEFF123",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.ipv4",
+      "value": "198.51.100.27",
+      "category": "ip",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.ipv4",
+      "value": "256.300.1.1",
+      "category": "ip",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.ipv6",
+      "value": "2001:db8::8a2e:370:7334",
+      "category": "ip",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.url",
+      "value": "https://example.com/path?q=1",
+      "category": "url",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.url",
+      "value": "www.farrowdx.example/docs",
+      "category": "url",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.email",
+      "value": "example dot com",
+      "category": "url",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.passport",
+      "value": "passport no. P1234567",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.passport",
+      "value": "Passport Number AB998877",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.drivers-license",
+      "value": "Driver's License No. D8234567",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.drivers-license-prose",
+      "value": "Driver's license number is D8234567",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.crypto-bech32",
+      "value": "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
+      "category": "crypto",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.crypto-eth",
+      "value": "0x4bbeEB066eD09B7AEd07bF39EEe0460DFa261520",
+      "category": "crypto",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.address",
+      "value": "123 Main Street, Springfield",
+      "category": "address",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.address",
+      "value": "21 Platform Way South, Denver",
+      "category": "address",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.address",
+      "value": "Main Street",
+      "category": "address",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.address-uk",
+      "value": "10 Downing Street, London SW1A 2AA",
+      "category": "address",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.address-de",
+      "value": "Unter den Linden 12, 10117 Berlin",
+      "category": "address",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.address-ru",
+      "value": "12 Tverskaya, Moscow 119019",
+      "category": "address",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "identifiers.address-kr-city",
+      "value": "88 Teheran-ro, Gangnam-gu, Seoul 06164",
+      "category": "address",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "financial.usd",
+      "value": "$85,000.00",
+      "category": "amount",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "financial.usd",
+      "value": "$1.2 billion",
+      "category": "amount",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "financial.usd-suffix-k",
+      "value": "$5k retainer",
+      "category": "amount",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "financial.usd-suffix-k",
+      "value": "$85,000.00",
+      "category": "amount",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "identifiers.us-mbi",
+      "value": "MBI 1EG4TE5MK73",
+      "category": "gov_id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "financial.currency-words",
+      "value": "340 thousand won",
+      "category": "amount",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "financial.currency-prefix",
+      "value": "EUR 12,500.00",
+      "category": "amount",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "financial.currency-prefix",
+      "value": "GBP 40 million",
+      "category": "amount",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "financial.labeled-amount",
+      "value": "Amount: 1,250.00",
+      "category": "amount",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "financial.labeled-amount",
+      "value": "Fee: 50,000.00",
+      "category": "amount",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "financial.labeled-amount",
+      "value": "Section 5: $2,000",
+      "category": "amount",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "financial.words",
+      "value": "one thousand five hundred dollars",
+      "category": "amount",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "financial.words",
+      "value": "ninety thousand euros",
+      "category": "amount",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "temporal.iso-date",
+      "value": "2026-02-22",
+      "category": "date_operative",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "temporal.slash-date",
+      "value": "02/22/2026",
+      "category": "date_operative",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "temporal.day-month-year",
+      "value": "22 February 2026",
+      "category": "date",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "temporal.month-day-year",
+      "value": "February 22, 2026",
+      "category": "date",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "temporal.dotted-date",
+      "value": "2026.02.22",
+      "category": "date",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "temporal.dotted-dmy",
+      "value": "22.02.2026",
+      "category": "date",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "temporal.month-year",
+      "value": "February 2026",
+      "category": "date",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "temporal.year-range",
+      "value": "2021-2026",
+      "category": "date",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "temporal.year-range",
+      "value": "2021 – 2026",
+      "category": "date",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "temporal.year-range",
+      "value": "4893-7712",
+      "category": "date",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "legal.docket-labeled",
+      "value": "Docket No. 1:24-cv-06789",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "legal.docket-labeled",
+      "value": "Case No. 2024-cv-123456",
+      "category": "id",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.org-suffix",
+      "value": "Caldera Robotics Corporation",
+      "category": "org",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.org-suffix",
+      "value": "Farrow Delacroix LLP",
+      "category": "org",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.org-suffix",
+      "value": "Vossberg Holdings Ltd",
+      "category": "org",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.org-suffix",
+      "value": "MASTER SERVICES AGREEMENT",
+      "category": "org",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "entities.org-weak-suffix",
+      "value": "Caldera Data Trust",
+      "category": "org",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.org-weak-suffix",
+      "value": "Harbor Community Fund",
+      "category": "org",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.org-weak-suffix",
+      "value": "MASTER SERVICES",
+      "category": "org",
+      "kind": "negative"
+    },
+    {
+      "rule_id": "entities.labeled-name",
+      "value": "Signed by: Priyanka Seth-Alvarado",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.labeled-name",
+      "value": "Attn: John Smith",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.labeled-name",
+      "value": "Signed by: Michael Severino, M.D.",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.labeled-name-inline",
+      "value": "Dear John",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.labeled-name-inline",
+      "value": "Attn Priyanka Seth-Alvarado",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.honorific-name",
+      "value": "Dr. Amara Okafor",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.honorific-name",
+      "value": "Mr. K. Osei",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.labeled-comma-name",
+      "value": "CEO: Yuri, Inbum",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.korean-comma-name",
+      "value": "Kim, Minsoo",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.korean-comma-name",
+      "value": "Park, Ji-woo",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.korean-labeled-inline-name",
+      "value": "Seal: Sinju Park",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.korean-cell-name",
+      "value": "Sinju Park",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.korean-romanized-name",
+      "value": "Kim Min-jun",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.korean-romanized-name",
+      "value": "PARK SEO-JUN",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.korean-romanized-name",
+      "value": "Seo-yeon Lee",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.statement-of",
+      "value": "Statement of Yusra Benhaddou dated May 2",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.relative-first-name",
+      "value": "his daughter Isolde",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.conformed-signature",
+      "value": "/s/ Priyanka Seth-Alvarado",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.cjk-name",
+      "value": "Tanaka Hiroko (田中 寛子)",
+      "category": "person",
+      "kind": "hit"
+    },
+    {
+      "rule_id": "entities.media-acronym",
+      "value": "KBS Television",
+      "category": "org",
+      "kind": "hit"
+    }
+  ]
+}

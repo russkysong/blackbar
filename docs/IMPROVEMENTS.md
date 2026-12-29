@@ -60,11 +60,6 @@ Run detection over N files with the same watchlist/policy, review queue across
 documents. Data model already per-document; a batch is a list of doc ids + shared
 watchlist stored in the sessions dir.
 
-### P2 — pattern coverage benchmark (from openredaction)
-Add a small script that runs the detector against an annotated pattern pack
-(IBAN, Luhn cards, national IDs, VIN, plates…) and prints precision/recall per
-pattern. Use it before adding patterns.
-
 ### P3 — parser isolation for untrusted PDFs (from dangerzone)
 PyMuPDF/LibreOffice/Tesseract run in-process (LibreOffice as subprocess). Note in
 `THREAT_MODEL.md` that a hostile PDF is parsed by these; optional hardening:
@@ -93,3 +88,10 @@ run conversion in a child process with resource limits. Not a rewrite.
   fail closed), `--flatten` CLI flag, `flatten` field on the export API, and a
   "Flatten export" checkbox in the UI. Receipt records `flatten` + `flatten_page_hashes`.
 - `--require-reviewed` CLI flag (P3): exits 1 while proposals are unreviewed.
+- Pattern coverage benchmark (P2): `src/redactor/pattern_benchmark.py` +
+  annotated pack `src/redactor/data/pattern_pack.json` (125 entries, 66 rules).
+  Run `.venv/bin/python -m redactor.pattern_benchmark [pack.json]
+  [--engine regex|deterministic|enhanced]` from the repo root; exit 1 while any
+  rule is below the 0.70 recall floor. Attribution via `TextSpan.rule_id`
+  stamped by the regex engine; entries may pin `category`. Shipped at
+  recall/precision 1.000; tests in `tests/test_pattern_benchmark.py`.

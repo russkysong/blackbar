@@ -74,6 +74,11 @@ class TextSpan(BaseModel):
     confidence: float = 1.0
     sources: list[Source]
     sensitivity: Sensitivity = Sensitivity.MEDIUM
+    # Which registered rule produced this span (regex layer only; None for
+    # NER/structure/OCR spans). Written by PatternDetector and consumed by the
+    # pattern-coverage benchmark; optional so sessions written before it keep
+    # loading.
+    rule_id: str | None = None
     # Optional English entity enrichment used by labels/pseudonyms. Optional
     # fields preserve compatibility with sessions written before enrichment.
     subtype: str | None = None
