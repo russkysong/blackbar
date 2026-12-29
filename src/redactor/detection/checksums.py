@@ -228,6 +228,8 @@ def btc_ok(s: str) -> bool:
         if idx < 0:
             return False
         n = n * 58 + idx
+    if n.bit_length() > 200:  # more than an address's 25 bytes
+        return False
     raw = n.to_bytes(25, "big")
     payload, checksum = raw[:-4], raw[-4:]
     return hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4] == checksum

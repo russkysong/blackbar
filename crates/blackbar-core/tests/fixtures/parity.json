@@ -29,6 +29,7 @@
 ["a\u001cb Dr.\u001cSmith $\u001c5  Name: Ada Quill 😀 Vera Lind 😀 $20", [[14, 17, "$\u001c5", "amount", 0.95, "financial.usd"], [49, 52, "$20", "amount", 0.95, "financial.usd"], [37, 46, "Vera Lind", "person", 0.8, null]]],
 ["SSN 123-45-6789, 900-70-1234, 4111 1111 1111 1111, GB82 WEST 1234 5698 7654 32, ABA 021000021", [[4, 15, "123-45-6789", "ssn", 0.99, "identifiers.ssn-formatted"], [4, 15, "123-45-6789", "ssn", 0.99, "identifiers.ssn-labeled"], [17, 28, "900-70-1234", "ssn", 0.99, "identifiers.itin"], [30, 49, "4111 1111 1111 1111", "credit_card", 0.99, "identifiers.credit-card"], [51, 78, "GB82 WEST 1234 5698 7654 32", "bank", 0.99, "identifiers.iban"], [84, 93, "021000021", "bank", 0.99, "identifiers.aba-routing"]]],
 ["BTC 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa, corporate registration no. 110111-1234567", [[67, 81, "110111-1234567", "gov_id", 0.95, "identifiers.kr-resident-id"], [67, 81, "110111-1234567", "gov_id", 0.9, "identifiers.kr-labeled-corporate-id"], [4, 38, "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa", "crypto", 0.99, "identifiers.crypto-btc"]]],
+["ref 3zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz end", []],
 ["2-4-9 Marunouchi, Chiyoda-ku, Tokyo 100-0005", [[0, 44, "2-4-9 Marunouchi, Chiyoda-ku, Tokyo 100-0005", "address", 0.9, "identifiers.address-jp"]]],
 ["k.osei@farrowdx.example", [[0, 23, "k.osei@farrowdx.example", "email", 0.95, "identifiers.email"]]],
 ["maria.torres+contracts@acme-corp.co.uk", [[0, 38, "maria.torres+contracts@acme-corp.co.uk", "email", 0.95, "identifiers.email"]]],

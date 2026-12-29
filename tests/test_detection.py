@@ -514,6 +514,9 @@ def test_checksum_functions():
     assert not checksums.ipv6_plausible("12:30:45")  # clock time
     assert checksums.btc_ok("1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2")
     assert not checksums.btc_ok("1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN3")
+    # A 35-character run starting with 3 is over 25 bytes: rejected, not an OverflowError.
+    assert not checksums.btc_ok("3" + "z" * 34)
+    assert not checksums.btc_ok("3" + "1" * 34)
 
 
 # --- Stage 3.3: OCR-fuzzy checksum recovery --------------------------------

@@ -52,6 +52,7 @@ SAMPLES = [
     "a\x1cb Dr.\x1cSmith $\x1c5 \u00a0Name:\u00a0Ada\u00a0Quill 😀 Vera Lind 😀 $20",
     "SSN 123-45-6789, 900-70-1234, 4111 1111 1111 1111, GB82 WEST 1234 5698 7654 32, ABA 021000021",
     "BTC 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa, corporate registration no. 110111-1234567",
+    "ref 3" + "z" * 34 + " end",  # Base58 run too big for 25 bytes
     "2-4-9 Marunouchi, Chiyoda-ku, Tokyo 100-0005",
 ]
 
