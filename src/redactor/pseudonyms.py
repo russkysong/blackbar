@@ -5,7 +5,7 @@ every document and session on this machine, forever:
 
 - Assignments are persisted in a vault file (default
   ~/.config/blackbar/pseudonyms.json, settings-overridable) and a stored
-  entry always wins — generation-logic changes or Faker upgrades can never
+  entry always wins — generation-logic changes or generator upgrades can never
   re-map an already-assigned surface.
 - New assignments are generated deterministically: an HMAC of the vault's
   private secret over "category|normalized surface" seeds the generator, so
@@ -32,9 +32,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from random import Random
 
-from faker import Faker
-
 from redactor.models import Category
+from redactor.pseudonym_names import ValueGenerator
 
 _VAULT_VERSION = 1
 
@@ -44,7 +43,7 @@ _MONTHS = [
 ]
 _MONTH_RE = re.compile("|".join(_MONTHS))
 
-# Curated common, short, memorable names replace Faker's person
+# Curated common, short, memorable names replace a person's real ones, so the
 # providers (which return obscure/hard-to-spell names). Sized 32x32 (1024 full
 # combos) so the existing distinctness guarantees hold: the _token_fake salt
 # loop can assign up to 32 distinct fakes per role (first/last) before it could
@@ -340,7 +339,7 @@ def _generate(
     surface: str, category: str, seed: int, *, subtype: str | None = None
 ) -> str:
     rng = Random(seed)
-    faker = Faker()
+    faker = ValueGenerator(seed)
     faker.seed_instance(seed)
     # category == "person" is handled by PseudonymVault._person_fake (per-token
     # composition) and never reaches here.
@@ -429,7 +428,7 @@ def _generate(
     return fake
 
 
-def _generic_alpha_fake(surface: str, faker: Faker) -> str:
+def _generic_alpha_fake(surface: str, faker: ValueGenerator) -> str:
     """Deterministic distinct fake for a surface with no digit-bearing token:
     one seeded faker word per original token, matching each token's
     capitalization, so the result preserves the original's shape (word count,

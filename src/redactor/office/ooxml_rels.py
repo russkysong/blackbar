@@ -9,8 +9,8 @@ look there, so without this the leak ships silently.
 ``TargetMode="External"``) Target as a verification surface. ``neutralize_leaking_rels``
 now removes every external dereference and also counts accepted literal hits.
 
-Parsing uses lxml (already a dependency) rather than regex, so attribute order,
-namespaces, and whitespace do not matter. Concept adapted from
+Parsing uses the package's own tree module rather than regex, so attribute
+order, namespaces, and whitespace do not matter. Concept adapted from
 document-redactor's rels hardening; made literal-scoped and gate-covered.
 """
 
@@ -22,26 +22,27 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from lxml import etree
+from ..web._htmltree import Element, fromstring as _fromstring, tostring as _tostring
 
 _NS = "http://schemas.openxmlformats.org/package/2006/relationships"
 _REL = f"{{{_NS}}}Relationship"
+_REL_NAME = "Relationship"
 
 
 def _rels_parts(zin: zipfile.ZipFile) -> list[str]:
     return [n for n in zin.namelist() if n.endswith(".rels")]
 
 
-def _is_external(rel: etree._Element) -> bool:
+def _is_external(rel: Element) -> bool:
     if (rel.get("TargetMode") or "").lower() == "external":
         return True
     return (rel.get("Target") or "").lower().startswith(("http://", "https://", "mailto:"))
 
 
-def _parse(data: bytes) -> etree._Element | None:
+def _parse(data: bytes) -> Element | None:
     try:
-        return etree.fromstring(data)
-    except etree.XMLSyntaxError:
+        return _fromstring(data)
+    except Exception:
         return None
 
 
@@ -54,7 +55,7 @@ def external_rel_targets(path: str | Path) -> list[str]:
             root = _parse(zin.read(name))
             if root is None:
                 continue
-            for rel in root.iter(_REL):
+            for rel in root.iter(_REL_NAME):
                 target = rel.get("Target") or ""
                 if target and _is_external(rel):
                     out.append(target)
@@ -80,7 +81,7 @@ def neutralize_leaking_rels(path: str | Path, literals: list[str]) -> dict:
             if root is None:
                 continue
             changed = False
-            for rel in list(root.iter(_REL)):
+            for rel in list(root.iter(_REL_NAME)):
                 if not _is_external(rel):
                     continue
                 target = rel.get("Target") or ""
@@ -93,9 +94,10 @@ def neutralize_leaking_rels(path: str | Path, literals: list[str]) -> dict:
                     parent.remove(rel)
                 changed = True
             if changed:
-                updates[name] = etree.tostring(
-                    root, xml_declaration=True, encoding="UTF-8", standalone=True
-                )
+                body = _tostring(root, encoding="unicode")
+                updates[name] = (
+                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + body
+                ).encode("utf-8")
 
     if updates:
         _rewrite_zip(path, updates)

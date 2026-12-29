@@ -1,7 +1,7 @@
 """HTML canonical text + an offset index over the underlying text nodes.
 
 The analog of docx/document.py for HTML: one canonical visible-text string with
-a per-character map back to the lxml text nodes (`element.text` / `element.tail`)
+a per-character map back to the text nodes (`element.text` / `element.tail`)
 so detection results (character offsets) become exact in-place edits. A span may
 cross several nodes (a name split across `<b>`/inline tags); the replacement is
 emitted at the start node and matched characters are removed from every node it
@@ -20,8 +20,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from lxml import etree
-from lxml import html as lxml_html
+from ._htmltree import Comment, fromstring as _fromstring, strip_elements as _strip, tostring as _tostring
 
 # Block-level tags introduce a newline boundary so adjacent blocks' text does
 # not run together for detection ("Acme</p><p>Corp" -> "Acme\nCorp").
@@ -121,11 +120,11 @@ def _parse(path_or_bytes) -> object:
         if isinstance(path_or_bytes, (str, Path))
         else path_or_bytes
     )
-    # An XHTML page starts "<?xml version=… encoding=…?>". lxml refuses an
+    # An XHTML page starts "<?xml version=… encoding=…?>". The tree refuses an
     # already-decoded string that still declares an encoding (DART share-issue
     # reports do this), so the declaration goes once the bytes are decoded.
     text = re.sub(r"\A\s*<\?xml[^>]*\?>", "", _decode_html_bytes(data))
-    return lxml_html.fromstring(text)
+    return _fromstring(text)
 
 
 def _serialize(tree) -> bytes:
@@ -143,7 +142,7 @@ def _serialize(tree) -> bytes:
         content = meta.get("content")
         if content and re.search(r"charset\s*=", content, flags=re.IGNORECASE):
             meta.set("content", re.sub(r"(?i)charset\s*=\s*[\w:-]+", "charset=utf-8", content))
-    return lxml_html.tostring(tree, encoding="utf-8")
+    return _tostring(tree, encoding="utf-8")
 
 
 def _attr_name(name: str) -> str:
@@ -334,8 +333,8 @@ def _harden_tree(tree) -> dict:
     n_script = len(tree.findall(".//script"))
     n_style = len(tree.findall(".//style"))
 
-    etree.strip_elements(tree, etree.Comment, with_tail=False)
-    etree.strip_elements(tree, "script", "style", with_tail=False)
+    _strip(tree, Comment, with_tail=False)
+    _strip(tree, "script", "style", with_tail=False)
 
     n_meta = 0
     n_refresh_meta = 0
