@@ -75,7 +75,7 @@ export interface DocumentMeta {
   sha256: string
   scanned_pages: ScannedPage[]
   kind: 'pdf' | 'docx' | 'pptx' | 'xlsx' | 'hwpx' | 'html' | 'md'
-  /** X-ray leak scan: the uploaded source had text hidden under opaque fills. */
+  /** Leak scan: the uploaded source had text hidden under opaque fills. */
   source_had_covered_text?: boolean
 }
 

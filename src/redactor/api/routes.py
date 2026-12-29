@@ -204,7 +204,7 @@ def get_file(request: Request, doc_id: str) -> FileResponse:
 
 @router.get("/documents/{doc_id}/leaks", response_model=LeakResponse)
 def get_leaks(request: Request, doc_id: str) -> LeakResponse:
-    """X-ray leak scan of the uploaded source: text an opaque fill covers.
+    """Leak scan of the uploaded source: text an opaque fill covers.
 
     PDFs are scanned from the original file; Office/HTML/Markdown sources go
     through their LibreOffice proof (Word's own shape layer is not visible in

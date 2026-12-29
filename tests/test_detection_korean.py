@@ -798,8 +798,8 @@ def test_ko_held_out_corpus_meets_recall_precision_floor():
     assert not negatives_hit, f"negatives hit: {negatives_hit}"
 
 
-def test_korean_business_reg_checksum_matches_presidio_goldens():
-    """Port of microsoft/presidio KrBrnRecognizer checksum cases (MIT)."""
+def test_korean_business_reg_checksum_matches_upstream_goldens():
+    """Port of the MIT-licensed Brn recognizer checksum cases."""
     from redactor.detection.checksums import korean_business_reg_ok
 
     assert korean_business_reg_ok("104-86-56659")

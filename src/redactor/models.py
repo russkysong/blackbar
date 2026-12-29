@@ -150,7 +150,7 @@ class DocumentMeta(BaseModel):
     # proof (the review surface); sha256 is of the uploaded .docx itself.
     kind: str = "pdf"
     # True when the uploaded source had text hidden under opaque fills (the
-    # x-ray leak scan: blackbar/pdf/bad_redactions.py). Reports only — it is
+    # leak scan: pdf/bad_redactions.py). Reports only — it is
     # not a refusal. Office sources carry no drawing-layer coverage, so they
     # stay False.
     source_had_covered_text: bool = False
@@ -193,7 +193,7 @@ class Manifest(BaseModel):
     # Detection profile at export time (mode, models, optional detectors) —
     # no span text or PII.
     detection_profile: dict = Field(default_factory=dict)
-    # True when the SOURCE had text hidden under opaque fills (x-ray leak
+    # True when the SOURCE had text hidden under opaque fills (leak
     # scan). A boolean fact about the upload, so it is receipt-safe.
     source_had_covered_text: bool = False
     # Which independent extractors / OCR re-checks ran for the safety gate.

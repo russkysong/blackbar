@@ -119,7 +119,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     leaks = sub.add_parser(
         "leaks",
-        help="X-ray a file: report text hidden under opaque fills (before any redaction)",
+        help="Report text hidden under opaque fills (before any redaction)",
     )
     leaks.add_argument(
         "input",
@@ -471,7 +471,7 @@ def _free_port() -> int:
 
 
 def _leaks(args) -> int:
-    """X-ray a file: text hidden under opaque fills, reported before redaction.
+    """Leak scan a file: text hidden under opaque fills, reported before redaction.
 
     The scan answers one question about the UPLOADED file: is there text an
     opaque rectangle covers? It never refuses and never mutates anything.

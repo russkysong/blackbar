@@ -1,5 +1,5 @@
 //! Checksum and validity tests for identifier recognizers.
-//! Port of src/redactor/detection/checksums.py (Presidio-derived, MIT).
+//! Port of src/redactor/detection/checksums.py (MIT).
 
 /// Keep only Unicode digits (Python `str.isdigit()` is close enough for the
 /// ASCII digit runs these validators see; Hangul/roman digits do not appear).
@@ -193,7 +193,7 @@ pub fn korean_rrn_birth_ok(s: &str) -> bool {
     birth >= civil_to_days(1900, 1, 1) && birth <= today_plus_year()
 }
 
-/// Checksum for Korean RRN (성별코드 1–4). Presidio KrRrnRecognizer (MIT).
+/// Checksum for Korean RRN (성별코드 1–4). MIT-licensed recognizer.
 pub fn korean_resident_id_ok(s: &str) -> bool {
     let d = digits(s);
     if d.len() != 13 || !"1234".contains(d.chars().nth(6).unwrap()) {

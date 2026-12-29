@@ -3,8 +3,8 @@
 Folds fullwidth digits/letters, dash variants, and typographic apostrophes to
 ASCII, strips zero-width and control invisibles, collapses OCR digit-spacing
 holes inside identifier runs, and remaps span offsets back to the source.
-Inspired by Marker-Inc-Korea/ko-pii ``unicode_norm`` (MIT); kept intentionally
-smaller — no Latin digit-homoglyph folding.
+Adapted from the MIT-licensed ``unicode_norm`` folding policy; kept
+intentionally smaller — no Latin digit-homoglyph folding.
 """
 
 from __future__ import annotations

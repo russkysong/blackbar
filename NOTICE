@@ -10,8 +10,8 @@ Third-party attributions
 
 Checksum and identifier-validity logic in
 src/redactor/detection/checksums.py is adapted from Microsoft Presidio
-(https://github.com/microsoft/presidio), which is distributed under the MIT
-License. The Presidio MIT permission notice is reproduced here:
+(https://github.com/microsoft/presidio), distributed under the MIT License.
+The Presidio MIT permission notice is reproduced here:
 
     MIT License
 
@@ -35,5 +35,5 @@ License. The Presidio MIT permission notice is reproduced here:
     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
     DEALINGS IN THE SOFTWARE.
 
-No source code was copied from AGPL-licensed projects (e.g. doc_redaction);
-those informed design comparison only.
+No source code was copied from AGPL-licensed projects; those informed
+design comparison only.

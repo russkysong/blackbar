@@ -1,4 +1,4 @@
-"""The x-ray leak scan: text an opaque fill covers in the uploaded source.
+"""The leak scan: text an opaque fill covers in the uploaded source.
 
 The scan answers one question — does the SOURCE (before Blackbar's own boxes
 exist) hide text under opaque rectangles? It reports; it never refuses.

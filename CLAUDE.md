@@ -32,12 +32,15 @@ Order: `src/patterns.rs` → `src/dates.rs` → `src/precision.rs` → `tests/pa
   `git commit --author="russkysong <russkysong@users.noreply.github.com>" -m ...`.
 - The scaffolding + handoff artifacts are committed as prep (before your work):
   CLAUDE.md, docs/HANDOFF.md, .gitignore (+`crates/*/target/`), Cargo.toml/lock,
-  the five existing src files, scripts/, docs/IMPROVEMENTS.md staleness fixes.
+  the five existing src files, scripts/, docs/IMPROVEMENTS.md updates.
   Your round-10 commit is therefore PURELY the new Rust port files.
-- Competitor knowledge is complete (9 repos; every round through 9 is reported in
-  docs/IMPROVEMENTS.md and the Hermes-side /workspace/reports/blackbar.md).
-  Still-unstolen ideas after round 10: cross-doc review queue / LLM assist
-  (RedactionEverything), policy picker in UI, warm detectors, streamed uploads.
+- Design history is complete: the prior-art survey and the round-by-round
+  record live in docs/IMPROVEMENTS.md (public); the working notes behind them
+  live Hermes-side at /workspace/reports/blackbar.md. The engine's method —
+  rules, policies, checksum validators, verification gates — is Blackbar's
+  own; the Rust port makes that ownership structural, not just stylistic.
+- Still-open ideas after round 10: cross-doc review queue / LLM assist,
+  policy picker in UI, warm detectors, streamed uploads.
 
 ## Environment
 

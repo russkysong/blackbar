@@ -17,7 +17,7 @@ def render_page_png(pdf_path: str | Path, page_no: int, zoom: float = 2.0) -> by
         doc.close()
 
 
-FLATTEN_DPI = 300  # 300/72 ≈ 4.17x; dangerzone's guarantee is pixels over fidelity.
+FLATTEN_DPI = 300  # 300/72 ≈ 4.17x; the guarantee is pixels over fidelity.
 
 
 def flatten_to_images(pdf_path: str | Path, out_path: str | Path, dpi: int = FLATTEN_DPI) -> list[str]:

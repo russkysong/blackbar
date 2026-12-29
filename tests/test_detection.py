@@ -490,7 +490,7 @@ def test_preamble_does_not_treat_role_between_year_ranges_as_a_party():
     assert "Board Chair" not in _texts(spans, Category.PERSON)
 
 
-# --- checksummed recognizers (validators adapted from Presidio, MIT) --------
+# --- checksummed recognizers (validators, MIT-licensed source) --------
 
 
 def test_checksum_functions():

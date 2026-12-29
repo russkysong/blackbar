@@ -22,7 +22,7 @@ class DocumentResponse(BaseModel):
 
 
 class LeakItem(BaseModel):
-    """One piece of text the x-ray scan found hidden under an opaque fill."""
+    """One piece of text the scan found hidden under an opaque fill."""
 
     page: int  # 0-based
     text: str

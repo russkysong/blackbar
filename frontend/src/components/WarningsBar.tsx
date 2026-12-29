@@ -71,7 +71,7 @@ export function WarningsBar() {
   if (unsure.length > 0) {
     warnings.push({ level: 'warn', text: unsureMessage(unsure), page: unsure[0].page, announcement: true })
   }
-  // X-ray leak scan: the SOURCE had text hidden under opaque fills. The
+  // Leak scan: the SOURCE had text hidden under opaque fills. The
   // export is clean either way — this is about the uploaded file, reported
   // so the reviewer knows where to look. GET /documents/{id}/leaks lists them.
   if (meta?.source_had_covered_text) {

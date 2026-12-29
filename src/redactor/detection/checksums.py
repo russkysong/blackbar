@@ -1,7 +1,7 @@
 """Checksum and validity tests for identifier recognizers.
 
-Validation logic adapted from Microsoft Presidio (https://github.com/microsoft/presidio),
-MIT license. Each function takes the matched surface text (separators allowed)
+Validation logic follows the MIT-licensed checksum recognizers (see
+NOTICE). Each function takes the matched surface text (separators allowed)
 and returns True when the value is structurally valid — used as `_Rule.validator`
 so only checksum-passing matches are emitted.
 """
@@ -97,7 +97,7 @@ def itin_ok(s: str) -> bool:
 
 _KR_RRN_FRN_WEIGHTS = (2, 3, 4, 5, 6, 7, 8, 9, 2, 3, 4, 5)
 
-# Presidio KrDriverLicenseRecognizer regional codes (MIT).
+# Korean driver's-license regional codes (MIT-licensed recognizer).
 _KR_DRIVER_REGION_CODES = frozenset(
     {
         "11", "12", "13", "14", "15", "16", "17", "18", "19", "20",
@@ -105,7 +105,7 @@ _KR_DRIVER_REGION_CODES = frozenset(
     }
 )
 
-# Korean passport: current M123A4567 / previous M12345678 (Presidio KrPassportRecognizer).
+# Korean passport: current M123A4567 / previous M12345678 (MIT-licensed recognizer).
 _KR_PASSPORT_RE = re.compile(
     r"^[MmSsRrOoDd](?:\d{3}[A-Za-z]\d{4}|\d{8})$"
 )
@@ -119,8 +119,7 @@ def korean_rrn_birth_ok(s: str) -> bool:
     """True when YYMMDD + gender digit encode a real calendar date.
 
     Used for post-Oct-2020 RRN/FRN cards whose trailing serial is random and
-    no longer carries a public checksum (Presidio returns None rather than
-    False in that case). Rejects impossible months/days.
+    no longer carries a public checksum. Rejects impossible months/days.
     """
     from datetime import date, timedelta
 
@@ -139,7 +138,7 @@ def korean_rrn_birth_ok(s: str) -> bool:
 
 
 def korean_resident_id_ok(s: str) -> bool:
-    """Checksum for Korean RRN (성별코드 1–4). Presidio KrRrnRecognizer (MIT)."""
+    """Checksum for Korean RRN (성별코드 1–4). MIT-licensed recognizer."""
     d = _digits(s)
     if len(d) != 13 or d[6] not in "1234":
         return False
@@ -148,7 +147,7 @@ def korean_resident_id_ok(s: str) -> bool:
 
 
 def korean_foreigner_id_ok(s: str) -> bool:
-    """Checksum for Korean FRN (성별코드 5–8). Presidio KrFrnRecognizer (MIT).
+    """Checksum for Korean FRN (성별코드 5–8). MIT-licensed recognizer.
 
     Uses ``(13 - sum % 11) % 10`` — distinct from the RRN formula.
     """
@@ -189,8 +188,8 @@ def korean_business_reg_ok(s: str) -> bool:
     """Checksum for Korean business registration numbers (사업자등록번호).
 
     10 digits, often written ``AAA-BB-CCCCC``. Algorithm matches the NTS /
-    microsoft/presidio ``KrBrnRecognizer`` and Marker-Inc-Korea/ko-pii
-    validators (MIT). Rejects the all-zero placeholder.
+    the MIT-licensed Brn recognizer and hanja-source
+    validators. Rejects the all-zero placeholder.
     """
     d = _digits(s)
     if len(d) != 10 or not d.isdigit() or d == "0000000000":

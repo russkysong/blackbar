@@ -1,8 +1,8 @@
 """Compact Hangul↔Hanja / romanization helpers for Korean person linking.
 
-Surname and given-name maps are a trimmed subset of Marker-Inc-Korea/ko-pii
-``context/hanja.py`` (MIT). Romanization follows Revised Romanization syllable
-decomposition without depending on ko-pii at runtime.
+Surname and given-name maps are a trimmed subset of the MIT-licensed
+hanja map (Revised Romanization syllable decomposition); no runtime
+dependency on the source list.
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ _GIVEN_HANJA: dict[str, str] = {
     "豪": "호", "皓": "호", "昊": "호", "浩": "호", "和": "화",
     "華": "화", "永": "영", "榮": "영", "眞": "진", "敬": "경",
     "慶": "경", "晶": "정", "順": "순", "子": "자", "姬": "희",
-    # Extra given-name chars from Marker-Inc-Korea/ko-pii (MIT).
+    # Extra given-name chars from the MIT-licensed hanja source.
     "鎬": "호", "杰": "걸", "燁": "엽", "翰": "한", "馨": "형",
     "弘": "홍", "兒": "아", "采": "채", "好": "호", "縞": "호",
     "梨": "리", "里": "리", "理": "리", "莉": "리", "蘭": "란",

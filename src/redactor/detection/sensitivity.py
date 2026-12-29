@@ -103,7 +103,7 @@ def assign_sensitivity(spans: list[TextSpan]) -> list[TextSpan]:
 
 
 # Identifiers: alone enough to identify a person. Quasi: combine for re-id risk.
-# Adapted from Marker-Inc-Korea/ko-pii combined_risk (MIT) onto our categories.
+# Adapted from the MIT-licensed combined-risk policy onto our categories.
 _IDENTIFIER_CATEGORIES = frozenset(
     {
         Category.SSN,

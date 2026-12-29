@@ -279,7 +279,7 @@ class SessionStore:
             _secure_file(original_pdf)
             with PdfDocument(original_pdf) as pdoc:
                 meta = pdoc.meta(doc_id, filename)
-            # X-ray leak scan on the uploaded original: text hidden under
+            # Leak scan on the uploaded original: text hidden under
             # opaque fills (a "blackbox" the author drew) is reported, never
             # refused. Reports only; the route re-scans on demand.
             from redactor.pdf.bad_redactions import scan_pdf

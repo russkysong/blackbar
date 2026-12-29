@@ -1,4 +1,4 @@
-"""The x-ray leak scan: text a later opaque fill covers in the SOURCE.
+"""The leak scan: text a later opaque fill covers in the SOURCE.
 
 A Word document "fixed" by blacking over a name with a rectangle — or a PDF
 whose author drew a box over text — can look complete while the text underneath
