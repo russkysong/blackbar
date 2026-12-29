@@ -55,10 +55,11 @@ per-page pixel hash.
 - Still open: policy import/export in the UI (CLI + API land first; the UI can
   drop in a policy picker later).
 
-### P2 — batch mode + shared watchlist (from RedactionEverything)
+### P2 — batch mode + shared watchlist (from RedactionEverything) — DONE at `e5a2787`
 Run detection over N files with the same watchlist/policy, review queue across
-documents. Data model already per-document; a batch is a list of doc ids + shared
-watchlist stored in the sessions dir.
+documents. Shipped: `src/redactor/batch.py` + `redactor batch` CLI (per-doc
+receipts, summary line). Still open from this item: cross-document review queue
+in the UI and LLM/VLM assist (workbench extras).
 
 ### P3 — parser isolation for untrusted PDFs (from dangerzone)
 PyMuPDF/LibreOffice/Tesseract run in-process (LibreOffice as subprocess). Note in
@@ -77,7 +78,9 @@ run conversion in a child process with resource limits. Not a rewrite.
 - Warm the spaCy/GLiNER detectors once per process instead of per `build_engine`
   call; cap concurrent detection jobs.
 - Stream 200 MB uploads to disk instead of `b"".join` in memory.
-- Frontend CSP still has `script-src 'unsafe-inline'`; hash the Vite bundle.
+- **CSP hashed** (P3, DONE at `e5a2787`): frontend CSP no longer needs
+  `script-src 'unsafe-inline'`; the Vite bundle is hashed. Parser-isolation note
+  landed in `docs/THREAT_MODEL.md` the same commit.
 
 ## Done in this pass
 - `.github/workflows/ci.yml` (new).

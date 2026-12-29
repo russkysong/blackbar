@@ -148,6 +148,10 @@ also set `REDACTOR_PROOF_APP_CONVERTERS=true`. Two tests that open real Hangul f
 The Python engine and CLI live in `src/redactor/`, and the React review UI
 lives in `frontend/`. The regression corpus tracks detection and export behavior.
 
+The Rust redaction engine is being ported into `crates/blackbar-core/`. Starting
+work there? Read `CLAUDE.md` and `docs/HANDOFF.md` first — they carry the round-10
+plan, hard rules, and the verified source map.
+
 ## License
 
 [MIT](LICENSE). The checksum and identifier validation code draws on Microsoft
